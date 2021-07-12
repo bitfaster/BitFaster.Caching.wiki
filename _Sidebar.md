@@ -1,2 +1,2 @@
-1. Home
+1. [Home](https://github.com/bitfaster/BitFaster.Caching/wiki)
 2. ConcurrentLru
