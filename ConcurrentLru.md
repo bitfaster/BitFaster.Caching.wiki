@@ -88,4 +88,4 @@ i = 1 H[1], W[], C[0]
 i = 2 H[2], W[], C[1]
 ```
 
-When the capacity is greater the same problem still occurs when all keys are fetched in an identical sequence - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted. The same problem affects the classic implementation of LRU based on linked list order when the number of scanned items is equal to the LRU size, so this is a general weakness of LRU algorithms. In most practical applications, a sequential scan is not the primary access pattern.
+When the capacity is greater the same problem still occurs when all keys are fetched in an identical sequence - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted. The same problem affects the classic implementation of LRU based on linked list order when the number of scanned items is equal to the LRU size, so this is a general weakness of LRU algorithms. In most practical applications, a sequential scan is not the primary access pattern, so this is not a significant limitation.
