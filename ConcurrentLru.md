@@ -70,12 +70,12 @@ for (int i = 0; i < 3; i++)
 }
 ```
 
-Initial state, the hot (H), warm(W) and cold(C) queues are empty and each has a capacity of 1 item:
+Initially, the hot (H), warm (W) and cold (C) queues are empty and each has a capacity of 1 item:
 ```
 H[], W[], C[]
 ```
 
-On the first sequential pass the internal state of the queues is as follows:
+On the first sequential pass the internal state of the queues is as follows at each step:
 ```
 i = 0 H[0], W[], C[]
 i = 1 H[1], W[], C[0]
@@ -88,4 +88,4 @@ i = 1 H[1], W[], C[0]
 i = 2 H[2], W[], C[1]
 ```
 
-When the capacity is greater the same problem still occurs when all keys are fetched in an identical sequence - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted.
+When the capacity is greater the same problem still occurs when all keys are fetched in an identical sequence - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted. The same problem affects the classic implementation of LRU based on linked list order when the number of scanned items is equal to the LRU size, so this is a general weakness of LRU algorithms. In most practical applications, a sequential scan is not the primary access pattern.
