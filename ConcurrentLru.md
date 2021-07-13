@@ -49,7 +49,7 @@ If there are a mixture of warm and cold items, the number of items present in Co
 
 A scan is a sequence of one-time access requests. LRUs perform badly when presented with a sequential scan of every key when the number of keys is larger than the size of the cache.
 
-The warm queue in ConcurrentLru provides some resistance to scanning when mixed into the access pattern. However, if the access pattern is a pure sequential scan, and the scan count is greater than 2 * (capacity/3), cache miss rate will be 100%.
+The warm queue in ConcurrentLru provides some resistance to scanning when mixed into something like a [Zipf distributed](https://en.wikipedia.org/wiki/Zipf%27s_law) access pattern. However, if the access pattern is a pure sequential scan, and the scan count is greater than 2 * (capacity/3), cache miss rate will be 100%.
 
 This is because the items are evicted before they are fetched. Below is a worked example to illustrate how this happens step by step.
 
