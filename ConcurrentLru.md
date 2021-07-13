@@ -71,7 +71,9 @@ for (int i = 0; i < 3; i++)
 ```
 
 Initial state, hot (H), warm(W) and cold(C) queues empty and each have a capacity of 1 item:
+```
 H[], W[], C[]
+```
 
 On sequential pass 1 the internal state of the queues is as follows:
 ```
