@@ -87,3 +87,5 @@ i = 0 H[0], W[], C[2]
 i = 1 H[1], W[], C[0]
 i = 2 H[2], W[], C[1]
 ```
+
+When the capacity is greater the same problem still occurs - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted.
