@@ -24,7 +24,7 @@ The ConcurrentLru algorithm is a pseudo LRU and gives approximate LRU order - it
 
 Internally, the ConcurrentLru item order is based on three queues, similar to the Segmented LRU in [memcached](https://memcached.org/blog/modern-lru/). ConcurrentLru is somewhat simpler, since it has no background thread performing maintenance. Instead queue maintenance is performed as part of get operations, and has very low overhead. Pure reads do not alter item order, so continuous high hit rate on the same item are very close in performance to a ConcurrentDictionary lookup.
 
-TODO: insert diagram
+[[/queues.png|Queues]]
 
 When an item is fetched, it is first added to the hot queue. When the hot queue is full and an item is fetched, the last item in the hot queue is moved to either warm or cold depending on whether it has been accessed since it was added. The same process is followed for the warm and cold queues. When an item is fetched, it is marked as touched. When the queues are cycled, touched items in the warm queue and cold queues are moved back to the head of warm. Untouched items in warm are moved to cold. Untouched items in cold are evicted.
 
