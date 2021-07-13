@@ -22,7 +22,7 @@ lru.AddOrUpdate(1, item);
 
 The ConcurrentLru algorithm is a pseudo LRU and gives approximate LRU order - it trades lack of exact count/sequence to give the best possible performance under load.
 
-Internally, the ConcurrentLru item order is based on three queues, similar to the Segmented LRU in [memcached](https://memcached.org/blog/modern-lru/). ConcurrentLru is somewhat simpler, it has no background thread performing maintenance. Instead queue maintenance is performed as part of get operations, and has very low overhead.
+Internally, the ConcurrentLru item order is based on three queues, similar to the Segmented LRU in [memcached](https://memcached.org/blog/modern-lru/). ConcurrentLru is somewhat simpler, since it has no background thread performing maintenance. Instead queue maintenance is performed as part of get operations, and has very low overhead. Pure reads do not alter item order, so continuous high hit rate on the same item are very close in performance to a ConcurrentDictionary lookup.
 
 TODO: insert diagram
 
