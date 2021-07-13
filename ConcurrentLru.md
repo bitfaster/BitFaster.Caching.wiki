@@ -49,6 +49,39 @@ If there are a mixture of warm and cold items, the number of items present in Co
 
 A scan is a sequence of one-time access requests. LRUs perform badly when presented with a sequential scan of every key when the number of keys is larger than the size of the cache.
 
-The warm queue in ConcurrentLru provides some resistance to scanning when scanning is mixed into the access pattern. However, if the access pattern is a pure sequential scan, and the scan count is greater than 2 * (capacity/3), cache miss rate will be 100%.
+The warm queue in ConcurrentLru provides some resistance to scanning when mixed into the access pattern. However, if the access pattern is a pure sequential scan, and the scan count is greater than 2 * (capacity/3), cache miss rate will be 100%.
 
-Describe how sequential scan can cause unexpected results. See: https://github.com/bitfaster/BitFaster.Caching/issues/70
+This is because the items are evicted before they are fetched. Below is a worked example to illustrate how this happens step by step.
+
+Let's say we create a ConcurrentLru with capacity = 3, and fetch 3 keys in sequence twice in a row.
+```c#
+var lru = new ConcurrentLru<int, int>(3);
+
+// sequential pass 1
+for (int i = 0; i < 3; i++)
+{
+    lru.GetOrAdd(i, k => k);
+}
+
+// sequential pass 2
+for (int i = 0; i < 3; i++)
+{
+    lru.GetOrAdd(i, k => k);
+}
+```
+
+Initial state, hot (H), warm(W) and cold(C) queues empty and each have a capacity of 1 item:
+H[], W[], C[]
+
+On sequential pass 1 the internal state of the queues is as follows:
+```
+i = 0 H[0], W[], C[]
+i = 1 H[1], W[], C[0]
+i = 2 H[2], W[], C[1]
+```
+On sequential pass 2 there is no step where the LRU already contains the key that is requested:
+```
+i = 0 H[0], W[], C[2]
+i = 1 H[1], W[], C[0]
+i = 2 H[2], W[], C[1]
+```
