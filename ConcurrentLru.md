@@ -75,17 +75,17 @@ Initial state, the hot (H), warm(W) and cold(C) queues are empty and each has a 
 H[], W[], C[]
 ```
 
-On sequential pass 1 the internal state of the queues is as follows:
+On the first sequential pass the internal state of the queues is as follows:
 ```
 i = 0 H[0], W[], C[]
 i = 1 H[1], W[], C[0]
 i = 2 H[2], W[], C[1]
 ```
-On sequential pass 2 there is no step where the LRU already contains the key that is requested:
+Note that item 0 was evicted when fetching item 2. On the second sequential pass there is no step where the LRU already contains the key that is requested:
 ```
 i = 0 H[0], W[], C[2]
 i = 1 H[1], W[], C[0]
 i = 2 H[2], W[], C[1]
 ```
 
-When the capacity is greater the same problem still occurs - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted.
+When the capacity is greater the same problem still occurs when all keys are fetched in an identical sequence - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted.
