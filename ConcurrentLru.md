@@ -1,4 +1,4 @@
-This page describes how to use the ConcurrentLru, and how it is implemented.
+This page describes how to use the ConcurrentLru, and how it is implemented .
 
 # Usage
 ConcurrentLru is intended to be used as a drop in replacement for ConcurrentDictionary, but with the benefit of bounded size based on an LRU eviction policy.
