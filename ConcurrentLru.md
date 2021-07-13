@@ -70,7 +70,7 @@ for (int i = 0; i < 3; i++)
 }
 ```
 
-Initial state, hot (H), warm(W) and cold(C) queues empty and each have a capacity of 1 item:
+Initial state, the hot (H), warm(W) and cold(C) queues are empty and each has a capacity of 1 item:
 ```
 H[], W[], C[]
 ```
