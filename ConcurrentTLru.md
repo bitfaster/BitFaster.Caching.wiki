@@ -1,7 +1,7 @@
-ConcurrentTLru is a thread-safe bounded size pseudo [TLRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#Time_aware_least_recently_used_(TLRU)). It's exactly like ConcurrentLru, but items have [TTL](https://en.wikipedia.org/wiki/Time_to_live). This page describes how to use the ConcurrentTLru.
+ConcurrentTLru is a thread-safe bounded size pseudo [TLRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#Time_aware_least_recently_used_(TLRU)). It's exactly like [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru), but items have [TTL](https://en.wikipedia.org/wiki/Time_to_live). This page describes how to use the ConcurrentTLru.
 
 # Usage
-ConcurrentTLru is intended to be a drop in replacement for ConcurrentDictionary, but with the benefit of bounded size based on an LRU eviction policy and TTL.
+ConcurrentTLru is intended to be a drop in replacement for ConcurrentDictionary, but with the benefit of bounded size based on a [TLRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#Time_aware_least_recently_used_(TLRU)) eviction policy.
 
 This code sample illustrates how to create an LRU then get/remove/update items:
 
