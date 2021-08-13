@@ -1,4 +1,4 @@
-ConcurrentTLru is a thread-safe bounded size pseudo TLRU, items have [TTL](https://en.wikipedia.org/wiki/Time_to_live). This page describes how to use the ConcurrentTLru.
+ConcurrentTLru is a thread-safe bounded size pseudo [TLRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#Time_aware_least_recently_used_(TLRU)). It's exactly like ConcurrentLru, but items have [TTL](https://en.wikipedia.org/wiki/Time_to_live). This page describes how to use the ConcurrentTLru.
 
 # Usage
 ConcurrentTLru is intended to be a drop in replacement for ConcurrentDictionary, but with the benefit of bounded size based on an LRU eviction policy and TTL.
