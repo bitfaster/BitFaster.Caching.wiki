@@ -51,3 +51,9 @@ foreach (var kvp in lru)
 // register event on item removed
 lru.ItemRemoved += (source, eventArgs) => Console.WriteLine($"{eventArgs.Reason} {eventArgs.Key} {eventArgs.Value}");
 ```
+
+# How it works
+
+The ConcurrentTLru implementation is the same as ConcurrentLru, described [here](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru#how-it-works). The only difference is the TLru item eviction policy evaluates the age of an item on each lookup (i.e. TryGet/GetOrAdd/GetOrAddAsync), and if the item has expired the item in the cache will be discarded at lookup time. Expired items can also be discarded if the cache is at capacity and new items are added. Internally items transition from hot to warm to cold, and expired items can be evicted at these transition points. 
+
+Note that expired items are not eagerly evicted when the cache is below capacity, since there is no background thread performing cleanup. Thus, TLru provides a mechanism to bound the staleness of read items, with no forceful eviction of stale items until capacity is reached.
