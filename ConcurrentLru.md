@@ -48,7 +48,7 @@ foreach (var kvp in lru)
 }
 
 // register event on item removed
-lru.ItemRemoved += (source, eventArgs) => Console.WriteLine($"{eventArgs.Reason} {eventArgs.Key} {eventArgs.Value}");
+lru.ItemRemoved += (source, args) => Console.WriteLine($"{args.Reason} {args.Key} {args.Value}");
 ```
 
 # How it works
