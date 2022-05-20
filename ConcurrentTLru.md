@@ -82,7 +82,7 @@ If your process is guaranteed to run for less than 49.8 days, you can create a T
 public sealed class CustomTLru<K, V> : TemplateConcurrentLru<K, V, TickCountLruItem<K, V>, TLruTicksPolicy<K, V>, TelemetryPolicy<K, V>>
 {
     public CustomTLru(int capacity, TimeSpan timeToLive)
-        : base(Defaults.ConcurrencyLevel, capacity, EqualityComparer<K>.Default, new TLruLongTicksPolicy<K, V>(timeToLive), default)
+        : base(concurrencyLevel, capacity, EqualityComparer<K>.Default, new TLruTicksPolicy<K, V>(timeToLive), default)
     { 
     }
 ...
