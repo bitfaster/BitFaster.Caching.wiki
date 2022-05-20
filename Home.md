@@ -1,9 +1,8 @@
-Welcome to the BitFaster.Caching wiki!
+BitFaster.Caching is a high performance in-memory caching library for .NET.
 
-# Getting started
+# Contents
 
-1. [Home](https://github.com/bitfaster/BitFaster.Caching/wiki/Home)
-2. [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
-3. [ConcurrentTLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentTLru)
-4. [What are the 'fast' LRU classes?](https://github.com/bitfaster/BitFaster.Caching/wiki/What-are-the-'fast'-LRU-variants%3F)
-5. [Meta-programming](https://github.com/bitfaster/BitFaster.Caching/wiki/Meta-programming-using-structs-and-JIT-value-type-optimization)
+1. [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
+2. [ConcurrentTLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentTLru)
+3. [What are the 'fast' LRU classes?](https://github.com/bitfaster/BitFaster.Caching/wiki/What-are-the-'fast'-LRU-variants%3F)
+4. [Meta-programming](https://github.com/bitfaster/BitFaster.Caching/wiki/Meta-programming-using-structs-and-JIT-value-type-optimization)
