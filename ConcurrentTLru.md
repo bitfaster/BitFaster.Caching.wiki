@@ -61,3 +61,30 @@ Note that expired items are not eagerly evicted when the cache is below capacity
 # Why is ConcurrentTLru slower than ConcurrentLru?
 
 On every lookup, item age is calculated and compared to the TTL. Internally, this results in a call to `Stopwatch.GetTimestamp()`, which is relatively expensive compared to the dictionary lookup that fetches the item.
+
+It is possible to get a considerable speedup using Environment.TickCount. However, this is based on a 32bit int that can only be used reliably for 49.8 days.
+
+|               Method |            Runtime |      Mean | Ratio |
+|--------------------- |------------------- |----------:|------:|
+|       DateTimeUtcNow |           .NET 6.0 | 24.545 ns |  1.00 |
+| EnvironmentTickCount |           .NET 6.0 |  1.624 ns |  0.06 |
+|  StopWatchGetElapsed |           .NET 6.0 | 16.349 ns |  0.67 |
+|                      |                    |           |       |
+|       DateTimeUtcNow | .NET Framework 4.8 | 57.072 ns |  1.00 |
+| EnvironmentTickCount | .NET Framework 4.8 |  1.577 ns |  0.03 |
+|  StopWatchGetElapsed | .NET Framework 4.8 | 25.015 ns |  0.44 |
+
+Stopwatch is used by default because it is the fastest method that gives reliable expiry in all cases.
+
+If your process is guaranteed to run for less than 49.8 days, you can create a TLru with [TickCountLruItem](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TickCountLruItem.cs) and [TlruTicksPolicy](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TlruTicksPolicy.cs) like this:
+
+```c#
+public sealed class CustomTLru<K, V> : TemplateConcurrentLru<K, V, TickCountLruItem<K, V>, TLruTicksPolicy<K, V>, TelemetryPolicy<K, V>>
+{
+    public CustomTLru(int capacity, TimeSpan timeToLive)
+        : base(Defaults.ConcurrencyLevel, capacity, EqualityComparer<K>.Default, new TLruLongTicksPolicy<K, V>(timeToLive), default)
+    { 
+    }
+...
+}
+```
