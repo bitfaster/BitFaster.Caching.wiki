@@ -1,3 +1,5 @@
+# [Home](https://github.com/bitfaster/BitFaster.Caching/wiki)
+
 1. [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
 2. [ConcurrentTLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentTLru)
 3. [What are the 'fast' LRU classes?](https://github.com/bitfaster/BitFaster.Caching/wiki/What-are-the-'fast'-LRU-variants%3F)
