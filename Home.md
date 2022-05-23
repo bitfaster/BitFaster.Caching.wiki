@@ -2,7 +2,9 @@ BitFaster.Caching is a high performance in-memory caching library for .NET.
 
 # Why BitFaster.Caching?
 
-The most popular caching library for .NET is arguably System.Extensions.MemoryCache, but it's a heavyweight option with limitations (see below). In particular MemoryCache is not a good fit when all possible cached values do not fit in memory. In the worst case a burst of requests can cause everything to be cached; this is either a waste of memory (expensive), causes thrashing (degraded performance), or worse, out of memory (failure). I have seen thrashing and out of memory failures in production services. BitFaster.Caching provides bounded size caches with a focus on performance. By explicitly choosing how many items to cache, the developer is in control of the cache budget and runaway memory usage is prevented.
+The most popular caching library for .NET is arguably System.Extensions.MemoryCache, but it's a heavyweight option with limitations (see below). BitFaster.Caching provides bounded size caches with a focus on performance to address the limitations of MemoryCache.
+
+In particular MemoryCache is a bad fit when all possible cached values use excessive memory. In the worst case a burst of requests can cause everything to be cached; this is either a waste of memory (expensive), causes thrashing (degraded performance), or worse, out of memory (failure). By explicitly choosing how many items to cache, the developer is in control of the cache budget and runaway memory usage is prevented.
 
 Since BitFaster.Caching is generic, non-string keys can be used without being forced to allocate a new key string for each lookup. A cache provides a speedup when a lookup is faster than computing/querying/fetching the value. With faster lookups that don't allocate, caching can achieve speedups in lower level code (e.g. fast computations like parsing/json formatting small objects), in addition to RPC calls or disk reads. This enables caching to be plugged into several layers of the program without exploding memory consumption.
 
