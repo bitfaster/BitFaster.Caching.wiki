@@ -22,6 +22,7 @@ var value2 = await lru.GetOrAddAsync(0, (k) => Task.FromResult(new SomeItem(k)))
 ```c#
 bool success2 = lru.TryRemove(1); // remove item with key == 1
 lru.Clear();
+lru.Trim(1); // remove the least recently used item
 ```
 
 ### Updating Items
