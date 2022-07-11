@@ -56,7 +56,7 @@ lru.ItemRemoved += (source, args) => Console.WriteLine($"{args.Reason} {args.Key
 
 The ConcurrentLru algorithm is a pseudo LRU and gives approximate LRU order - it trades exact LRU sequence for pseudo sequence to give the best possible performance when accessed concurrently by multiple threads.
 
-Internally, the ConcurrentLru item order is determined by three queues, similar to the Segmented LRU in [memcached](https://memcached.org/blog/modern-lru/). ConcurrentLru is a little simpler, since it has a single item activity flag and no background thread to maintain the queue overflow. Instead queue maintenance is amortized as part of each get operation, and has very low overhead. Cache hits do not alter queue item order, so continuous high hit rate on the same 'hot' item is very close in performance to a ConcurrentDictionary lookup.
+Internally, the ConcurrentLru item order is determined by three queues, similar to the Segmented LRU in [memcached](https://memcached.org/blog/modern-lru/) ([PR](https://github.com/memcached/memcached/pull/97)). ConcurrentLru is a little simpler, since it has a single item activity flag and no background thread to maintain the queue overflow. Instead queue maintenance is amortized as part of each get operation, and has very low overhead. Cache hits do not alter queue item order, so continuous high hit rate on the same 'hot' item is very close in performance to a ConcurrentDictionary lookup.
 
 Items flow through the queues like this resulting in pseudo LRU order:
 
