@@ -14,7 +14,7 @@ The MemoryCache replacement policy is not documented. Decompiling the code shows
 
 In practice, the probability distribution of key lookups is heavily skewed towards a subset of keys. In other words, some keys are more likely to be accessed. When the access pattern is constant over time a Least Frequently Used (LFU) replacement policy yields the highest hit rate. However, implementing a precise LFU is memory prohibitive and LFU workload adaptation is poor. A simpler alternative is Least Recently Used (LRU). This is easier to implement and adapts well to changes in access patterns.
 
-BitFaster.Caching provides a ClassicLru with strict LRU policy and ConcurrentLru with a hybrid LRU/LFU policy that significantly outperforms LRU.
+BitFaster.Caching provides a ClassicLru with strict LRU policy and [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) with a hybrid LRU/LFU policy that significantly outperforms LRU.
 
 ### Heap allocs
 Since BitFaster.Caching is generic, non-string keys can be used without being forced to allocate a new key string for each lookup. A cache provides a speedup when a lookup is faster than computing/querying/fetching the value. With faster lookups that don't allocate, caching can achieve speedups in lower level code (e.g. fast computations like parsing/json formatting small objects), in addition to RPC calls or disk reads. This enables caching to be plugged into several layers of the program without exploding ephemeral memory allocations.
