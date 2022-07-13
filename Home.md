@@ -2,20 +2,31 @@ BitFaster.Caching is a high performance in-memory caching library for .NET.
 
 # Why BitFaster.Caching?
 
-The most popular caching library for .NET is arguably System.Extensions.MemoryCache, but it's a heavyweight option with limitations (see below). BitFaster.Caching provides bounded size caches with a focus on performance to address the limitations of MemoryCache.
+The established caching library for .NET is [Microsoft.Extensions.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache). Under certain conditions MemoryCache has unbounded size and is therefore prone to runaway memory consumption. BitFaster.Caching provides bounded size caches with a focus on performance to address the limitations of MemoryCache.
 
-In particular MemoryCache is a bad fit when all possible cached values use excessive memory. In the worst case a burst of requests can cause everything to be cached; this is either a waste of memory (expensive), causes thrashing (degraded performance), or worse, out of memory (failure). By explicitly choosing how many items to cache, the developer is in control of the cache budget and runaway memory usage is prevented.
+### Unbounded size
+The worst case for MemoryCache is an index scan when the fetched values do not fit in memory. Depending on the number of keys fetched and the rate of incoming lookups; a scan against MemoryCache is either a waste of memory (expensive), causes thrashing (degraded performance), or worse, out of memory (failure). By explicitly choosing how many items to cache, the developer is in control of the cache budget and runaway memory usage is prevented.
 
-Since BitFaster.Caching is generic, non-string keys can be used without being forced to allocate a new key string for each lookup. A cache provides a speedup when a lookup is faster than computing/querying/fetching the value. With faster lookups that don't allocate, caching can achieve speedups in lower level code (e.g. fast computations like parsing/json formatting small objects), in addition to RPC calls or disk reads. This enables caching to be plugged into several layers of the program without exploding memory consumption.
+### Replacement policy
+With bounded size, only a subset of items can be kept in the cache. The role of the replacement policy is to choose the optimal items to keep in the cache, such that the hit rate is maximized and latency is minimized. 
 
-## Why not use MemoryCache?
-MemoryCache is perfectly serviceable, but it has some limitations:
+The MemoryCache replacement policy is not documented. Decompiling the code shows that it periodically estimates memory consumption and if above the configured threshold, first it tries to remove absolute/relative time expired items (time expiry is optional), then evict items based on [priority](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.cacheitempriority?view=dotnet-plat-ext-6.0). Within each priority, eviction order is undefined.
 
-- Lookups require heap allocations when the native object key is not type string.
-- Is not 'scan' resistant, fetching all keys will load everything into memory.
+In practice, the probability distribution of key lookups is heavily skewed towards a subset of keys. In other words, some keys are more likely to be accessed. When the access pattern is constant over time a Least Frequently Used (LFU) replacement policy yields the highest cache hit ratio. However, implementing a precise LFU is memory prohibitive and LFU workload adaptation is poor. A simpler alternative is Least Recently Used (LRU). This is easier to implement and adapts to changes in access patterns.
+
+BitFaster.Caching provides a ClassicLru with strict LRU policy and ConcurrentLru with a hybrid LRU/LFU policy that can significantly outperform LRU.
+
+### Heap allocs
+Since BitFaster.Caching is generic, non-string keys can be used without being forced to allocate a new key string for each lookup. A cache provides a speedup when a lookup is faster than computing/querying/fetching the value. With faster lookups that don't allocate, caching can achieve speedups in lower level code (e.g. fast computations like parsing/json formatting small objects), in addition to RPC calls or disk reads. This enables caching to be plugged into several layers of the program without exploding ephemeral memory allocations.
+
+# In Summary, why not use MemoryCache?
+MemoryCache has these limitations:
+
+- Lookups require heap allocations when the native key type is not type string.
+- Is not 'scan' resistant: fetching all keys will try to load everything into memory, which is bad.
+- Non-optimal eviction policy. MemoryCache uses an heuristic to estimate memory used, and evicts items using a timer based background thread. The 'trim' process may remove useful items, and if the timer does not fire fast enough the resulting memory pressure can be problematic (e.g. thrashing, out of memory, increased GC).
 - Does not scale well with concurrent writes.
 - Contains perf counters that can't be disabled.
-- Uses an heuristic to estimate memory used, and evicts items using a timer. The 'trim' process may remove useful items, and if the timer does not fire fast enough the resulting memory pressure can be problematic (e.g. thrashing, out of memory, increased GC).
 
 # Contents
 
