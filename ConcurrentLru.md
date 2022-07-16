@@ -54,7 +54,7 @@ lru.ItemRemoved += (source, args) => Console.WriteLine($"{args.Reason} {args.Key
 
 # How it works
 
-The ConcurrentLru replacement policy is a hybrid LRU/LFU that tracks frequent items simply as those accessed more than once. It mixes a pseudo LRU sequence with a 'frequent item' buffer and uses O(1) lock free operations to give the best possible performance when used concurrently by multiple threads.
+The ConcurrentLru replacement policy is a pseudo LRU that tracks frequent items simply as those accessed more than once. It mixes a pseudo LRU sequence with a 'frequent item' buffer and uses O(1) lock free operations to give the best possible performance when used concurrently by multiple threads.
 
 Item order is determined by three FIFO queues, similar to the Segmented LRU in [memcached](https://memcached.org/blog/modern-lru/) ([PR](https://github.com/memcached/memcached/pull/97)). ConcurrentLru is a little simpler, since it has a single item activity flag and no background thread to maintain the queue overflow. Instead queue maintenance is amortized as part of each get operation, and has very low overhead. Cache hits do not alter queue item order, so continuous high hit rate on the same 'hot' item is very close in performance to a ConcurrentDictionary lookup.
 
