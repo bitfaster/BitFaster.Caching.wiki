@@ -23,8 +23,8 @@ var value2 = await lru.GetOrAddAsync(0, (k) => Task.FromResult(new SomeItem(k)))
 ```c#
 bool success2 = lru.TryRemove(1);
 lru.Clear();
-lru.Trim(1); // remove all expired items, then the least recently used item if none were expired
-lru.TrimExpired(); // remove all expired items
+lru.Policy.Eviction.Value.Trim(1); // remove all expired items, then the least recently used item if none were expired
+lru.Policy.ExpireAfterWrite.Value.TrimExpired(); // remove all expired items
 ```
 
 ### Updating Items
@@ -36,7 +36,7 @@ lru.AddOrUpdate(1, item);
 
 ### Diagnostics
 ```c#
-Console.WriteLine(lru.HitRatio);
+Console.WriteLine(lru.Metrics.Value.HitRatio);
 
 // enumerate keys
 foreach (var k in lru.Keys)
@@ -51,7 +51,7 @@ foreach (var kvp in lru)
 }
 
 // register event on item removed
-lru.ItemRemoved += (source, args) => Console.WriteLine($"{args.Reason} {args.Key} {args.Value}");
+lru.Events.Value.ItemRemoved += (source, args) => Console.WriteLine($"{args.Reason} {args.Key} {args.Value}");
 ```
 
 # How it works
