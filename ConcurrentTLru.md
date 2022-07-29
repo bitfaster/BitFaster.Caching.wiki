@@ -23,7 +23,7 @@ var value2 = await lru.GetOrAddAsync(0, (k) => Task.FromResult(new SomeItem(k)))
 ```c#
 bool success2 = lru.TryRemove(1);
 lru.Clear();
-lru.Policy.Eviction.Value.Trim(1); // remove all expired items, then the least recently used item if none were expired
+lru.Policy.Eviction.Value.Trim(1); // remove all expired items, then the least recently used item if none expired
 lru.Policy.ExpireAfterWrite.Value.TrimExpired(); // remove all expired items
 ```
 
