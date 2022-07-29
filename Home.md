@@ -2,7 +2,7 @@ BitFaster.Caching is a high performance in-memory caching library for .NET.
 
 # Why BitFaster.Caching?
 
-The established caching library for .NET is [Microsoft.Extensions.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache). BitFaster.Caching provides bounded size caches with a focus on performance to address the limitations of MemoryCache.
+The established caching library for .NET is either [System.Runtime.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.caching.memorycache) or more recently [Microsoft.Extensions.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache). BitFaster.Caching provides bounded size caches with a focus on performance to address the limitations of MemoryCache.
 
 ### Replacement policy
 In most practical applications, only a subset of items can be kept in the cache. The role of the replacement policy is to choose the optimal items to keep in the cache, such that the hit rate is maximized and latency is minimized.
@@ -24,7 +24,9 @@ Since BitFaster.Caching is generic, non-string keys can be used without being fo
 # In Summary, why not use MemoryCache?
 MemoryCache has these limitations:
 
-- Lookups require heap allocations when the native key type is not type string.
+- No support for atomic adds, which can lead to the [cache stampede](https://en.wikipedia.org/wiki/Cache_stampede) failure.
+- It's not generic, and therefore boxes value types for both keys and values.
+- System.Runtime.Caching uses string keys, therefore lookups require heap allocations when the native key type is not type string.
 - Is not 'scan' resistant: fetching all keys will try to load everything into memory, which is bad.
 - Non-optimal eviction policy. MemoryCache uses an heuristic to estimate memory used, and evicts items using a timer based background thread. The 'trim' process may remove useful items, and if the timer does not fire fast enough the resulting memory pressure can be problematic (e.g. thrashing, out of memory, increased GC).
 - Does not scale well with concurrent writes.
