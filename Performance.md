@@ -1,0 +1,1 @@
+The cache replacement policy must maximize the cache hit rate, and minimize the computational and space overhead involved in implementing the policy. An analysis of hit rate, latency and throughput is provided.
