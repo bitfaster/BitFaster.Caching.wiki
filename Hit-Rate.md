@@ -18,7 +18,9 @@ The result of replaying 45 million web requests from the September 2007 [Wikiben
 
 ## Glimpse
 
-This trace is provided by the authors of the LIRS algorithm and exhibits a looping access pattern.
+_Glimpse is a text information retrieval utility trace. The total size of text files used as input is roughly 50MB._ The trace is mirrored here: [gli.trace.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/gli.trace.gz).
+
+The results from the glimpse trace are shown below. Glimpse uses looping access pattern.
 
 ![image](https://user-images.githubusercontent.com/12851828/189510594-b5daff38-bea2-48f4-a672-916d60fcfdd9.png)
 
