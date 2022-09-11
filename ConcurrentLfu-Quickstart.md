@@ -1,4 +1,4 @@
-Usage
+`ConcurrentLfu` is a thread-safe bounded size approximate LFU.
 
 
 ### Constructor
