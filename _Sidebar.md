@@ -8,6 +8,8 @@
 
 ## [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu)
 
+- [API Quickstart](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfuApi)
+
 ## [Performance](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance)
 
 - [Hit rate](https://github.com/bitfaster/BitFaster.Caching/wiki/Hit-Rate)
