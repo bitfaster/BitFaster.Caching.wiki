@@ -9,6 +9,27 @@ See:
 
 This replicates the test suite used in Java's popular [Caffeine](https://github.com/ben-manes/caffeine/wiki/Efficiency) library.
 
+## Wikibench
+
+Replay 45 million web requests from the September 2007 [Wikibench](http://www.wikibench.eu/) dataset.
+
+![image](https://user-images.githubusercontent.com/12851828/189510586-942f49b9-367e-44a0-afb5-5f6757d5b427.png)
+
+
+## Glimpse
+
+This trace is provided by the authors of the LIRS algorithm and exhibits a looping access pattern.
+
+![image](https://user-images.githubusercontent.com/12851828/189510594-b5daff38-bea2-48f4-a672-916d60fcfdd9.png)
+
+## ARC Database
+
+The ARC database trace is available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and is mirrored here: [DS1.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/DS1.lis.gz).
+
+Results for the OLTP trace are show below. The OLTP trace was described as _"a database server running at a commercial site running an ERP application on top of a commercial database."_
+
+![image](https://user-images.githubusercontent.com/12851828/189510605-326b2677-f09b-40da-bc69-e7394ef760e6.png)
+
 ## ARC Search (S3)
 
 The ARC search traces are available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and are mirrored here: [S1.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S1.lis.gz), [S2.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S2.lis.gz), [S3.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S3.lis.gz).
@@ -24,25 +45,3 @@ The ARC OLTP trace is available from [Dharmendra S. Modha's IBM page](https://re
 Results for the OLTP trace are show below. The OLTP trace was described as _"a one hour page reference trace to a CODASYL database."_
 
 ![image](https://user-images.githubusercontent.com/12851828/189510602-a2186439-6967-4889-8ce5-1d4d0b62ef5f.png)
-
-## ARC Database
-
-The ARC database trace is available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and is mirrored here: [DS1.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/DS1.lis.gz).
-
-Results for the OLTP trace are show below. The OLTP trace was described as _"a database server running at a commercial site running an ERP application on top of a commercial database."_
-
-![image](https://user-images.githubusercontent.com/12851828/189510605-326b2677-f09b-40da-bc69-e7394ef760e6.png)
-
-## Wikibench
-
-Replay 45 million web requests from the September 2007 [Wikibench](http://www.wikibench.eu/) dataset.
-
-![image](https://user-images.githubusercontent.com/12851828/189510586-942f49b9-367e-44a0-afb5-5f6757d5b427.png)
-
-## Glimpse
-
-This trace is provided by the authors of the LIRS algorithm and exhibits a looping access pattern.
-
-![image](https://user-images.githubusercontent.com/12851828/189510594-b5daff38-bea2-48f4-a672-916d60fcfdd9.png)
-
-
