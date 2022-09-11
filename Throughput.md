@@ -1,11 +1,11 @@
-Measure throughput for four scenarios:
+Below, we measure throughput for four scenarios:
 
 1. Read (100% cache hits)
 2. Read + Write
 3. Update
 4. Evict (100% cache miss)
 
-The data below was collected on an Intel Xeon W-2133 CPU 3.60GHz, 1 CPU, 12 logical and 6 physical cores, running on .NET 6.0. The MemoryCache here is from Microsoft.Extensions.Caching.Memory is version 6.0.1.
+Data was collected on an Intel Xeon W-2133 CPU 3.60GHz, 1 CPU, 12 logical and 6 physical cores, running on .NET 6.0. The MemoryCache used here is from Microsoft.Extensions.Caching.Memory version 6.0.1.
 
 ## Read throughput
 
@@ -15,7 +15,7 @@ In this test, we generate 2000 samples of 500 keys with a Zipfian distribution (
 
 ## Read+Write throughput
 
-Similar to read, we generate 2000 samples of 500 keys with a Zipfian distribution (s = 0.86). But now caches have size 50, meaning the cache can only hold 10% of all of the values. From N concurrent threads, fetch the sample keys in sequence (each thread is using the same input keys). Some of the requests will be cache misses, and the cache will need to evict items to preserve bounded size.
+Similar to read, we generate 2000 samples of 500 keys with a Zipfian distribution (s = 0.86). But now caches have size 50, meaning the cache can only hold 10% of all of the values. From N concurrent threads, fetch the sample keys in sequence (each thread is using the same input keys). Some of the requests will be cache misses, and the cache must evict items to preserve bounded size.
 
 ![image](https://user-images.githubusercontent.com/12851828/189499736-47510e58-93dc-4492-8c3e-7c92577432ff.png)
 
