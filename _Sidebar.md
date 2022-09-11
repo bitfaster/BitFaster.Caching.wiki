@@ -10,4 +10,4 @@
 
 1. [Hit rate](https://github.com/bitfaster/BitFaster.Caching/wiki/Hit-Rate)
 2. [Throughput](https://github.com/bitfaster/BitFaster.Caching/wiki/Throughput)
-3. Latency
+3. [Latency](https://github.com/bitfaster/BitFaster.Caching/wiki/Latency)
