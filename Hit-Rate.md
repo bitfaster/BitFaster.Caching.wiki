@@ -1,22 +1,35 @@
-Compare LRU, ConcurrentLru (TU-Q) and ConcurrentLfu (W-TinyLfu) by measuring hit rate using several well-known traces from the literature.
+Below we compare LRU, ConcurrentLru (TU-Q) and ConcurrentLfu (W-TinyLfu) hit rate using several well-known traces from the literature.
+
+
+
+See:
+- [The LRU-K Page Replacement Algorithm For Database Disk Buffering](https://www.cs.cmu.edu/~natassa/courses/15-721/papers/p297-o_neil.pdf)
+- [ARC: A Self-Tuning, Low Overhead Replacement Cache](https://www.usenix.org/legacy/events/fast03/tech/full_papers/megiddo/megiddo.pdf).
+- [LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance](http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf)
 
 This replicates the test suite used in Java's popular [Caffeine](https://github.com/ben-manes/caffeine/wiki/Efficiency) library.
 
-## Arc Search
+## ARC Search (S3)
 
-This trace is provided by the authors of the ARC algorithm and is described as _"disk read accesses initiated by a large commercial search engine in response to various web search requests."_
+The ARC search traces are available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and are mirrored here: [S1.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S1.lis.gz), [S2.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S2.lis.gz), [S3.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S3.lis.gz).
+
+Results for the S3 trace are shown below, the search traces are described as _"disk read accesses initiated by a large commercial search engine in response to various web search requests."_
 
 ![image](https://user-images.githubusercontent.com/12851828/189510600-02b67837-43b4-436c-8a44-43f665f01231.png)
 
-## Arc OLTP
+## ARC OLTP
 
-This trace is provided by the authors of the ARC algorithm and _"contains references to a CODASYL database for a one hour period."_
+The ARC OLTP trace is available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and is mirrored here: [OLTP.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/OLTP.lis.gz).
+
+Results for the OLTP trace are show below. The OLTP trace was described as _"a one hour page reference trace to a CODASYL database."_
 
 ![image](https://user-images.githubusercontent.com/12851828/189510602-a2186439-6967-4889-8ce5-1d4d0b62ef5f.png)
 
-## Arc Database
+## ARC Database
 
-This trace is provided by the authors of the ARC algorithm and is described as _"a database server running at a commercial site running an ERP application on top of a commercial database."_
+The ARC database trace is available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and is mirrored here: [DS1.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/DS1.lis.gz).
+
+Results for the OLTP trace are show below. The OLTP trace was described as _"a database server running at a commercial site running an ERP application on top of a commercial database."_
 
 ![image](https://user-images.githubusercontent.com/12851828/189510605-326b2677-f09b-40da-bc69-e7394ef760e6.png)
 
