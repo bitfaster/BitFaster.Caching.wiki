@@ -6,6 +6,8 @@
 2. [What are the 'fast' LRU classes?](https://github.com/bitfaster/BitFaster.Caching/wiki/What-are-the-'fast'-LRU-variants%3F)
 3. [Meta-programming](https://github.com/bitfaster/BitFaster.Caching/wiki/Meta-programming-using-structs-and-JIT-value-type-optimization)
 
+## [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu)
+
 ## [Performance](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance)
 
 1. [Hit rate](https://github.com/bitfaster/BitFaster.Caching/wiki/Hit-Rate)
