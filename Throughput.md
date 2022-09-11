@@ -19,7 +19,7 @@ In this test, we generate 2000 samples of 500 keys with a Zipfian distribution (
 
 Similar to read, we generate 2000 samples of 500 keys with a Zipfian distribution (s = 0.86). But now caches have size 50, meaning the cache can only hold 10% of all of the values. From N concurrent threads, fetch the sample keys in sequence (each thread is using the same input keys). Some of the requests will be cache misses, and the cache must evict items to preserve bounded size.
 
-![image](https://user-images.githubusercontent.com/12851828/189499736-47510e58-93dc-4492-8c3e-7c92577432ff.png)
+![image](https://user-images.githubusercontent.com/12851828/189550836-ba2c0bf8-3914-42dd-ad95-847b2ed151a6.png)
 
 ## Update throughput
 
