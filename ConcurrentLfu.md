@@ -1,4 +1,4 @@
-`ConcurrentLfu` approximates an LFU using the W-TinyLfu eviction policy. W-TinyLfu tracks items using a window LRU list, and a main space LRU divided into protected and probation segments. Reads and writes to the cache are stored in buffers and later applied to the policy LRU lists in batches under a lock. Each read and write is tracked using a compact popularity sketch to probalistically estimate item frequency. 
+`ConcurrentLfu` approximates an LFU using the [W-TinyLfu eviction policy](https://arxiv.org/pdf/1512.00727.pdf). W-TinyLfu tracks items using a window LRU list, and a main space LRU divided into protected and probation segments. Reads and writes to the cache are stored in buffers and later applied to the policy LRU lists in batches under a lock. Each read and write is tracked using a compact popularity sketch to probalistically estimate item frequency. 
 
 Items proceed through the LRU lists as follows:
 
@@ -9,3 +9,5 @@ Items proceed through the LRU lists as follows:
 - When a protected item is accessed, it is moved to the protected MRU position.
 
 The size of the admission window and main space are adapted over time to iteratively improve hit rate using a hill climbing algorithm. A larger window favors workloads with high recency bias, whereas a larger main space favors workloads with frequency bias.
+
+This closely follows the approach taken by the [Caffeine](https://github.com/ben-manes/caffeine) library by Ben Manes.
