@@ -8,6 +8,6 @@
 
 ## [Performance](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance)
 
-1. Hit rate
+1. [Hit rate](https://github.com/bitfaster/BitFaster.Caching/wiki/Hit-Rate)
 2. Throughput
 3. Latency
