@@ -1,6 +1,3 @@
-
-# How it works
-
 The ConcurrentLru replacement policy is a pseudo LRU similar to the TuQ segmented LRU algorithm found in [OpenBSD](https://flak.tedunangst.com/post/2Q-buffer-cache-algorithm) ([code](https://github.com/openbsd/src/blob/master/sys/kern/vfs_bio.c)) and [memcached](https://memcached.org/blog/modern-lru/) ([docs](https://github.com/memcached/memcached/blob/master/doc/new_lru.txt), [PR](https://github.com/memcached/memcached/pull/97)). ConcurrentLru has no background thread performing maintenance, LRU item order is updated only on cache write and is very low overhead. Cache hits do not alter item order, so continuous high hit rate on the same 'hot' item is very close in performance to a ConcurrentDictionary lookup.
 
 ConcurrentLru approximates LRU item order using three FIFO queues. All queue operations are O(1) lock free to give the best possible performance when used concurrently by multiple threads. Items flow through the queues like this:
