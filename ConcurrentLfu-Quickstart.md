@@ -18,7 +18,7 @@ var value2 = await lfu.GetOrAddAsync(0, (k) => Task.FromResult(new SomeItem(k)))
 ```c#
 bool success2 = lfu.TryRemove(1); // remove item with key == 1
 lfu.Clear();
-lfu.Eviction.Policy.Value.Trim(1); // remove the coldest item
+lfu.Eviction.Policy.Value.Trim(1); // remove the least recently used item
 ```
 
 ### Updating Items
