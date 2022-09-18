@@ -1,5 +1,7 @@
 ## [Home](https://github.com/bitfaster/BitFaster.Caching/wiki)
 
+## [Caches](https://github.com/bitfaster/BitFaster.Caching/wiki/Caches)
+
 ## [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
 
 - [Quickstart](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru-Quickstart)
