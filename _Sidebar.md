@@ -2,9 +2,9 @@
 
 ## [Caches](https://github.com/bitfaster/BitFaster.Caching/wiki/Caches)
 
+- [Cache Builders](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders)
 - [Atomic GetOrAdd](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd)
 - [Scoped values](https://github.com/bitfaster/BitFaster.Caching/wiki/Scoped-values)
-- [Cache Builders](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders)
 - [Metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics)
 
 ## [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
