@@ -1,0 +1,3 @@
+- disabled by default (faster)
+- how to enable via builder
+- implemented via the `Counter` class
