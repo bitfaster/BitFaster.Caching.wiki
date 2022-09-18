@@ -3,6 +3,7 @@
 ## [Caches](https://github.com/bitfaster/BitFaster.Caching/wiki/Caches)
 
 - [Atomic GetOrAdd](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd)
+- [Cache Builders](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders)
 
 ## [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
 
