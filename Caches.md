@@ -9,4 +9,4 @@ BitFaster.Caching provides in memory caches that implement the following interfa
 
 `IScopedCache` makes it easy to work with `Scoped` values. In place of `ICache.GetOrAdd` it instead provides `ScopedGetOrAdd` which returns a lifetime rather than a value. Internally, `ScopedGetOrAdd` safely resolves races between concurrent reads and deletes. `IScopedAsyncCache` is the async equivalent.
 
-[ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) and [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) implement both `ICache` and `IAsyncCache` since internally they do not mix sync and async logic.
+[ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) and [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) implement both `ICache` and `IAsyncCache`, since internally they do not mix sync and async logic.
