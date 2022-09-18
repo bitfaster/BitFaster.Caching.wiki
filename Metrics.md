@@ -1,4 +1,4 @@
-Metrics are disabled by default for `ConcurrentLru`. By calling the builder method `WithMetrics` you can turn on metrics. 
+Metrics are disabled by default for `ConcurrentLru`. By calling the [builder](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders) method `WithMetrics` you can turn on metrics. 
 
 ```cs
 ICache<int, int> lru = new ConcurrentLruBuilder<int, int>()
