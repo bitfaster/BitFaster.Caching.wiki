@@ -20,4 +20,4 @@ To retrieve metrics from the cache, use the `Metrics` property.
 
 ### Under the hood
 
-Internally metrics are implemented using the `BitFasterCaching.Counters.Counter` class, a .NET implementation of Java's LongAdder. This is a scalable counter class with very high concurrent throughput.
+Internally metrics are implemented using the `BitFaster.Caching.Counters.Counter` class, a .NET implementation of Java's LongAdder. This is a scalable counter class with very high concurrent throughput.
