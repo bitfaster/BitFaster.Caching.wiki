@@ -3,7 +3,7 @@ Object pooling is a popular way to reduce memory allocations, using `IDisposable
 To avoid races using objects after they have been disposed by the cache, use `IScopedCache` which wraps values in `Scoped<T>`. The call to `ScopedGetOrAdd` creates a `Lifetime` that guarantees the scoped object will not be disposed until the lifetime is disposed. Scoped cache is thread safe, and guarantees correct disposal for concurrent lifetimes. 
 
 ```csharp
-var lru = new ConcurrentLruBuilder<int, Disposable>()
+var lru = new ConcurrentLruBuilder<int, SomeDisposable>()
     .WithCapacity(666)
     .AsScopedCache()
     .Build();
