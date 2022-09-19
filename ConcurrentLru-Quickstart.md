@@ -51,3 +51,32 @@ foreach (var kvp in lru)
 // register event on item removed
 lru.Events.Value.ItemRemoved += (source, args) => Console.WriteLine($"{args.Reason} {args.Key} {args.Value}");
 ```
+
+## Builder API
+
+Below is an example using all of the possible builder options:
+
+```c#
+var lru = new ConcurrentLruBuilder<int, Disposable>()
+    .AsAsyncCache()
+    .AsScopedCache()
+    .WithAtomicGetOrAdd()
+    .WithCapacity(3)
+    .WithMetrics()
+    .WithExpireAfterWrite(TimeSpan.FromSeconds(1))
+    .WithKeyComparer(StringComparer.OrdinalIgnoreCase)
+    .WithConcurrencyLevel(8)
+    .Build();
+```
+
+| Builder Method         | Description |
+| ---------------------- | ----------- |
+| AsAsyncCache           | Build an `IAsyncCache`, the `GetOrAdd` method becomes `GetOrAddAsync`.  |
+| AsScopedCache          | Build an `IScopedCache`. `IDisposable` values are wrapped in a lifetime scope. Scoped caches return lifetimes that prevent values from being disposed until the calling code completes. |
+| WithAtomicGetOrAdd     | Execute the cache's GetOrAdd method atomically, such that it is applied at most once per key. Other threads attempting to update the same key will be blocked until value factory completes. Incurs a small performance penalty. |
+| WithCapacity           |Sets the maximum number of values to keep in the cache. If more items than this are added, the cache eviction policy will determine which values to remove|
+| WithMetrics            | Collect cache metrics, such as Hit rate. Metrics have a small performance penalty. |
+| WithExpireAfterWrite   | Evict after a fixed duration since an entry's creation or most recent replacement. |
+| WithKeyComparer        | Use the specified equality comparison implementation to compare keys. |
+| WithConcurrencyLevel   | Sets the estimated number of threads that will update the cache concurrently. |
+
