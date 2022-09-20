@@ -13,7 +13,7 @@ In practice, the probability distribution of key lookups is heavily skewed towar
 
 BitFaster.Caching provides:
 
-- `ClassicLru`: a reference implementation of LRU (`ClassicLru`) that is thread safe. This serves as a baseline for scalability analysis.
+- `ClassicLru`: a reference implementation of LRU that is thread safe. This serves as a baseline for scalability analysis.
 - [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) based on the [2Q eviction policy](https://www.vldb.org/conf/1994/P439.PDF).
 - [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) based on the [W-TinyLfu eviction policy](https://arxiv.org/pdf/1512.00727.pdf).
 
