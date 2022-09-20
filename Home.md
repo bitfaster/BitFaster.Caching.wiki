@@ -10,6 +10,8 @@ BitFaster.Caching provides:
 - [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) based on the [2Q eviction policy](https://www.vldb.org/conf/1994/P439.PDF).
 - [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) based on the [W-TinyLfu eviction policy](https://arxiv.org/pdf/1512.00727.pdf).
 
+Caches can be used interchangeably via a common [interface](https://github.com/bitfaster/BitFaster.Caching/wiki/Caches), extended to mitigate [cache stampede](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd) or ease [caching IDisposable](https://github.com/bitfaster/BitFaster.Caching/wiki/IDisposable-and-Scoped-values) values.
+
 ### Replacement policy
 In most practical applications, only a subset of items can be kept in the cache. The role of the replacement policy is to choose the optimal items to keep in the cache, such that the hit rate is maximized and latency is minimized.
 
