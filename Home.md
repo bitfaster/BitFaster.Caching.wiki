@@ -4,18 +4,18 @@ BitFaster.Caching is a high performance in-memory caching library for .NET.
 
 BitFaster.Caching provides bounded size caches with a focus on [performance](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance) to address the limitations of .NET's MemoryCache (either [System.Runtime.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.caching.memorycache) or more recently [Microsoft.Extensions.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache)).
 
+BitFaster.Caching provides:
+
+- `ClassicLru`: a reference implementation of LRU that is thread safe. This serves as a baseline for scalability analysis.
+- [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) based on the [2Q eviction policy](https://www.vldb.org/conf/1994/P439.PDF).
+- [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) based on the [W-TinyLfu eviction policy](https://arxiv.org/pdf/1512.00727.pdf).
+
 ### Replacement policy
 In most practical applications, only a subset of items can be kept in the cache. The role of the replacement policy is to choose the optimal items to keep in the cache, such that the hit rate is maximized and latency is minimized.
 
 The MemoryCache replacement policy is not documented. Decompiling the code shows that it periodically estimates memory consumption and if above the configured threshold, first it tries to remove absolute/relative time expired items (time expiry is optional), then evict items based on [priority](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.cacheitempriority?view=dotnet-plat-ext-6.0). Within each priority, eviction order is undefined. Undefined is not an optimal strategy.
 
 In practice, the probability distribution of key lookups is heavily skewed towards a subset of keys. In other words, some keys are more likely to be accessed. When the access pattern is constant over time a Least Frequently Used (LFU) replacement policy yields the highest hit rate. However, implementing a precise LFU is memory prohibitive and LFU workload adaptation is poor. A simpler alternative is Least Recently Used (LRU), which adapts well to changes in access patterns.
-
-BitFaster.Caching provides:
-
-- `ClassicLru`: a reference implementation of LRU that is thread safe. This serves as a baseline for scalability analysis.
-- [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) based on the [2Q eviction policy](https://www.vldb.org/conf/1994/P439.PDF).
-- [ConcurrentLfu](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) based on the [W-TinyLfu eviction policy](https://arxiv.org/pdf/1512.00727.pdf).
 
 ### Memory consumption
 MemoryCache is bounded by the [SizeLimit](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycacheoptions.sizelimit?) property. Cache memory consumption is estimated by comparing changes in the cache item count vs total memory consumption of the process and is often inaccurate. The worst case for MemoryCache is a fast-acting index scan when the fetched values do not fit in memory. Depending on the number of keys fetched and the rate of incoming lookups; a scan against MemoryCache is either a waste of memory (expensive - low value data is cached in memory), causes thrashing (degraded performance), or worse, out of memory (total failure). Avoiding these problems requires tuning [ExpirationScanFrequency](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycacheoptions.expirationscanfrequency) and [CompactionPercentage](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycacheoptions.compactionpercentage?). Earlier implementations (e.g. System.Runtime.Caching.MemoryCache) attempt to estimate these parameters at runtime and are prone to scan failures.
