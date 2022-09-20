@@ -18,6 +18,8 @@
 
 - [Quickstart](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu-Quickstart)
 
+## [SingletonCache](https://github.com/bitfaster/BitFaster.Caching/wiki/SingletonCache)
+
 ## [Performance](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance)
 
 - [Hit rate](https://github.com/bitfaster/BitFaster.Caching/wiki/Hit-Rate)
