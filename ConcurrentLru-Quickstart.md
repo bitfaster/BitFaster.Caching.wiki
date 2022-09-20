@@ -71,7 +71,7 @@ var lru = new ConcurrentLruBuilder<int, Disposable>()
 
 | Builder Method         | Description |
 | ---------------------- | ----------- |
-| AsAsyncCache           | Build an `IAsyncCache`, the `GetOrAdd` method becomes `GetOrAddAsync`.  |
+| [AsAsyncCache](https://github.com/bitfaster/BitFaster.Caching/wiki/Caches)           | Build an `IAsyncCache`, the `GetOrAdd` method becomes `GetOrAddAsync`.  |
 | [AsScopedCache](https://github.com/bitfaster/BitFaster.Caching/wiki/IDisposable-and-Scoped-values)          | Build an `IScopedCache`. `IDisposable` values are wrapped in a lifetime scope. Scoped caches return lifetimes that prevent values from being disposed until the calling code completes. |
 | [WithAtomicGetOrAdd](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd)     | Execute the cache's GetOrAdd method atomically, such that it is applied at most once per key. Other threads attempting to update the same key will be blocked until value factory completes. Incurs a small performance penalty. |
 | WithCapacity           |Sets the maximum number of values to keep in the cache. If more items than this are added, the cache eviction policy will determine which values to remove|
