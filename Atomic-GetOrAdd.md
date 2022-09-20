@@ -1,4 +1,4 @@
-Use a cache builder to create a cache with atomic `GetOrAdd`. 
+Use a [cache builder](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders) to create a cache with atomic `GetOrAdd`. 
 
 ### Atomic `GetOrAdd`
 
