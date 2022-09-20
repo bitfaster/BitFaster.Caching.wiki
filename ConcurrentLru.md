@@ -6,15 +6,11 @@ ConcurrentLru approximates LRU item order using three FIFO queues. All queue ope
 
 When an item is fetched, it is first added to the hot queue. When the hot queue is full and an item is fetched, the last item in the hot queue is moved to either warm or cold depending on whether it has been accessed since it was added. The same process is followed for the warm and cold queues. Each time an item is fetched, it is marked as touched. When the queues are cycled, touched items in the warm queue and cold queues are moved back to the head of warm. Untouched items in warm are moved to cold. Untouched items in cold are evicted.
 
-# Some details to be aware of
-
 ### Capacity and discarded items
 
 No items are discarded until capacity is reached. This makes it straightforward to reason about maximum item count/memory usage, but remember that items will not be released if they are not accessed - no item is evicted until the number of unique items fetched exceeds capacity, at which point items are cycled through the queues until evicted. Therefore no active item in ConcurrentLru is subject to Garbage Collection.
 
 TotalCapacity = HotCapacity + WarmCapacity + ColdCapacity
-
-If there are a mixture of warm and cold items, the number of items present in ConcurrentLRU will be the same as the capacity argument provided to the constructor (each queue is bounded to approximately capacity/3). If no item is ever fetched before being evicted, the number of items present in ConcurrentLRU will be approximately 2 * (capacity/3). See 'Scanning' below for one possible explanation of how this might occur.
 
 ### Scanning
 
@@ -22,7 +18,7 @@ A scan is a sequence of one-time access requests. LRUs perform badly when presen
 
 The warm queue in ConcurrentLru provides some resistance to scanning when mixed into something like a [Zipf distributed](https://en.wikipedia.org/wiki/Zipf%27s_law) access pattern. However, if the access pattern is a pure sequential scan, and the scan count is greater than 2 * (capacity/3), cache miss rate will be 100%.
 
-This is because the items are evicted before they are fetched. Below is a worked example to illustrate how this happens step by step.
+This is because every cached item is evicted before it is accessed for the second time. Below is a worked example to illustrate how this happens step by step.
 
 Let's say we create a ConcurrentLru with capacity = 3, and fetch 3 keys in sequence twice in a row.
 ```c#
@@ -61,4 +57,4 @@ i = 2 H[2], W[], C[1]
 
 When the capacity is greater the same problem still occurs when all keys are fetched in an identical sequence - fetching new items pushes the old items sequentially through the hot and cold queues until they are evicted. The same problem affects the classic implementation of LRU based on linked list order when the number of scanned items is equal to the LRU size, so this is a general weakness of LRU algorithms. 
 
-In most practical applications, a sequential scan is not the primary access pattern, so this is not a significant limitation. MemoryCache given the same access pattern will likely load all values into memory. This results in a different and potentially worse problem: unbounded memory growth and potential total failure due to out of memory.
+In most practical applications, a sequential scan is not the primary access pattern, so this is not a significant limitation. `MemoryCache` given the same access pattern will likely load all values into memory. This results in a different and potentially worse problem: unbounded memory growth and potential total failure due to out of memory.
