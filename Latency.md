@@ -2,7 +2,7 @@ In these benchmarks, a cache miss is essentially free. These tests exist purely 
 
 _DISCLAIMER: Always measure performance in the context of your application. The results provided here are intended as a guide._
 
-Benchmarks are based on BenchmarkDotNet, so are single threaded. Both `ConcurrentLru` and `ConcurrentLfu` [scale well with concurrent workloads](https://github.com/bitfaster/BitFaster.Caching/wiki/Throughput).
+Benchmarks are based on BenchmarkDotNet, so are single threaded. Both `ConcurrentLru` and `ConcurrentLfu` [scale well with concurrent workloads](https://github.com/bitfaster/BitFaster.Caching/wiki/Throughput). The relative ranking of each cache implementation is stable across .NET Framework/Core/5/6 and on the CPU architectures available in Azure (e.g. Intel Skylake, AMD Zen). Absolute performance can vary.
 
 ## Raw Lookup speed
 
