@@ -13,7 +13,7 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 - `ClassicLru` must maintain item order, and is internally splicing the fetched item to the head (MRU position) of the linked list.
 - Both the older runtime `MemoryCache` and new extensions memory cache are tested. Since the key is an integer, the runtime cache must convert to a string and the extensions version must box the integer, hence there are memory allocations).
 
-![image](https://user-images.githubusercontent.com/12851828/191388148-36510f14-0fa9-4796-8ce2-466b5a008113.png)
+![image](https://user-images.githubusercontent.com/12851828/191395439-e72a4c1c-2264-4137-99db-0b3b55a10eeb.png)
 
 <details> 
 <summary>Tabular Benchmark Data</summary>
@@ -26,7 +26,7 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 |            AtomicFastLru |           .NET 6.0 |  19.876 ns | 0.2489 ns |  2.59 |         - |
 |       FastConcurrentTLru |           .NET 6.0 |  27.807 ns | 0.0966 ns |  3.63 |         - |
 |           ConcurrentTLru |           .NET 6.0 |  34.152 ns | 0.2927 ns |  4.45 |         - |
-|            ConcurrentLfu |           .NET 6.0 |  37.237 ns | 3.5232 ns |  4.79 |         - |
+|            ConcurrentLfu |           .NET 6.0 |  32.736 ns | 0.7241 ns |  4.49 |         - |
 |               ClassicLru |           .NET 6.0 |  48.369 ns | 0.2581 ns |  6.31 |         - |
 |    RuntimeMemoryCacheGet |           .NET 6.0 | 111.611 ns | 0.3618 ns | 14.57 |      32 B |
 | ExtensionsMemoryCacheGet |           .NET 6.0 |  53.526 ns | 0.3109 ns |  6.99 |      24 B |
