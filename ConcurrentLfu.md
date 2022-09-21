@@ -1,4 +1,4 @@
-`ConcurrentLfu` approximates an LFU using the [W-TinyLfu eviction policy](https://arxiv.org/pdf/1512.00727.pdf). W-TinyLfu tracks items using a window LRU list, and a main space LRU divided into protected and probation segments. Reads and writes to the cache are stored in buffers and later applied to the policy LRU lists in batches under a lock. Each read and write is tracked using a compact popularity sketch to probalistically estimate item frequency. 
+`ConcurrentLfu` approximates a [LFU](https://en.wikipedia.org/wiki/Least_frequently_used) cache using the [W-TinyLfu eviction policy](https://arxiv.org/pdf/1512.00727.pdf). W-TinyLfu tracks items using a window LRU list, and a main space LRU divided into protected and probation segments. Reads and writes to the cache are stored in buffers and later applied to the policy LRU lists in batches under a lock. Each read and write is tracked using a compact popularity sketch to probalistically estimate item frequency. 
 
 Items proceed through the LRU lists as follows:
 
