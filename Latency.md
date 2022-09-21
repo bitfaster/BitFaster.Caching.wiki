@@ -43,3 +43,21 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 | ExtensionsMemoryCacheGet | .NET Framework 4.8 | 114.464 ns | 1.1239 ns |  7.02 |      24 B |
 
 </details>
+
+
+### Lookup keys with a Zipf distribution
+
+Take 1000 samples of a [Zipfian distribution](https://en.wikipedia.org/wiki/Zipf%27s_law) over a set of keys of size *N* and use the keys to lookup values in the cache. If there are *N* items, the probability of accessing an item numbered *i* or less is (*i* / *N*)^*s*. 
+
+*s* = 0.86 (yields approx 80/20 distribution)<br>
+*N* = 500
+
+Cache size = *N* / 10 (so we can cache 10% of the total set). ConcurrentLru has approximately the same computational overhead as a standard LRU in this single threaded test.
+
+|             Method |     Mean |   Error |  StdDev | Ratio | RatioSD |
+|------------------- |---------:|--------:|--------:|------:|--------:|
+|         ClassicLru | 175.7 ns | 2.75 ns | 2.43 ns |  1.00 |    0.00 |
+|  FastConcurrentLru | 180.2 ns | 2.55 ns | 2.26 ns |  1.03 |    0.02 |
+|      ConcurrentLru | 189.1 ns | 3.14 ns | 2.94 ns |  1.08 |    0.03 |
+| FastConcurrentTLru | 261.4 ns | 4.53 ns | 4.01 ns |  1.49 |    0.04 |
+|     ConcurrentTLru | 266.1 ns | 3.96 ns | 3.51 ns |  1.51 |    0.03 |
