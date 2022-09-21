@@ -10,4 +10,4 @@ Items proceed through the LRU lists as follows:
 
 The size of the admission window and main space are adapted over time to iteratively improve hit rate using a hill climbing algorithm. A larger window favors workloads with high recency bias, whereas a larger main space favors workloads with frequency bias.
 
-This closely follows the approach taken by the [Caffeine](https://github.com/ben-manes/caffeine) library by Ben Manes.
+This closely follows the approach taken in Java's [Caffeine](https://github.com/ben-manes/caffeine) library by Ben Manes.
