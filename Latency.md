@@ -13,6 +13,11 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 - `ClassicLru` must maintain item order, and is internally splicing the fetched item to the head (MRU position) of the linked list.
 - Both the older runtime `MemoryCache` and new extensions memory cache are tested. Since the key is an integer, the runtime cache must convert to a string and the extensions version must box the integer, hence there are memory allocations).
 
+![image](https://user-images.githubusercontent.com/12851828/191388148-36510f14-0fa9-4796-8ce2-466b5a008113.png)
+
+<details> 
+<summary>Tabular Benchmark Data</summary>
+
 |                   Method |            Runtime |       Mean |    StdDev | Ratio | Allocated |
 |------------------------- |------------------- |-----------:|----------:|------:|----------:|
 |     ConcurrentDictionary |           .NET 6.0 |   7.660 ns | 0.0591 ns |  1.00 |         - |
@@ -36,3 +41,5 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 |               ClassicLru | .NET Framework 4.8 |  60.704 ns | 0.6360 ns |  3.72 |         - |
 |    RuntimeMemoryCacheGet | .NET Framework 4.8 | 290.357 ns | 4.0296 ns | 17.80 |      32 B |
 | ExtensionsMemoryCacheGet | .NET Framework 4.8 | 114.464 ns | 1.1239 ns |  7.02 |      24 B |
+
+</details>
