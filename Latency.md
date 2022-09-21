@@ -1,15 +1,17 @@
 In these benchmarks, a cache miss is essentially free. These tests exist purely to compare the raw execution speed of the cache bookkeeping code. In a real setting, where a cache miss is presumably quite expensive, the relative overhead of the cache will be very small.
 
-Benchmarks are based on BenchmarkDotNet, so are single threaded. The ConcurrentLru family of classes are composed internally of ConcurrentDictionary.GetOrAdd and ConcurrentQueue.Enqueue/Dequeue method calls, and scale well to concurrent workloads.
+_DISCLAIMER: Always measure performance in the context of your application. The results provided here are intended as a guide._
+
+Benchmarks are based on BenchmarkDotNet, so are single threaded. Both `ConcurrentLru` and `ConcurrentLfu` [scale well with concurrent workloads](https://github.com/bitfaster/BitFaster.Caching/wiki/Throughput).
 
 ## Raw Lookup speed
 
-In this test the same items are fetched repeatedly, no items are evicted. Representative of high hit rate scenario, when there are a low number of hot items.
+In this test the same items are fetched repeatedly, no items are evicted. Representative of high hit rate scenario, when there are a low number of hot items. `ConcurrentDictionary` lookup is used to establish a baseline.
 
-ConcurrentLru family does not move items in the queues, it is just marking as accessed for pure cache hits.
-Classic Lru must maintain item order, and is internally splicing the fetched item to the head of the linked list.
-MemoryCache and ConcurrentDictionary represent a pure lookup. This is the best case scenario for MemoryCache, since the lookup key is a string (if the key were a Guid, using MemoryCache adds string conversion overhead).
-FastConcurrentLru does not allocate and is approximately 5-10x faster than System.Runtime.Caching.MemoryCache or the newer Microsoft.Extensions.Caching.Memory.MemoryCache.
+- The `ConcurrentLru` family does not move items in the queues, it is just marking as accessed for pure cache hits and is therefore very fast. This test highlights the difference in performance between `FastConcurrentLru`, `ConcurrentLru`, a `FastConcurrentLru` with atomic GetOrAdd (AtomicFastLru) and `ConcurrentTLru`. All share the same underlying cache algorithm but have successively more features enabled.
+- `ConcurrentLfu` is performing a dictionary lookup and logging the read in the read buffer. It has been configured with the BackgroundThreadScheduler in this test.
+- `ClassicLru` must maintain item order, and is internally splicing the fetched item to the head (MRU position) of the linked list.
+- Both the older runtime `MemoryCache` and new extensions memory cache are tested. Since the key is an integer, the runtime cache must convert to a string and the extensions version must box the integer, hence there are memory allocations).
 
 |                   Method |            Runtime |       Mean |    StdDev | Ratio | Allocated |
 |------------------------- |------------------- |-----------:|----------:|------:|----------:|
