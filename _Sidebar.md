@@ -6,6 +6,7 @@
 - [Atomic GetOrAdd](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd)
 - [IDisposble and Scoped values](https://github.com/bitfaster/BitFaster.Caching/wiki/IDisposable-and-Scoped-values)
 - [Metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics)
+- [Dependency Injection](https://github.com/bitfaster/BitFaster.Caching/wiki/Dependency-Injection)
 
 ## [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
 
