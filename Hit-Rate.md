@@ -37,7 +37,7 @@ Results for the S3 trace are shown below, the search traces are described as _di
 
 The ARC OLTP trace is available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and is mirrored here: [OLTP.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/OLTP.lis.gz).
 
-Results for the OLTP trace are show below. The OLTP trace was described as _a one hour page reference trace to a CODASYL database_[[2]](#2).
+Results for the OLTP trace are show below. The OLTP trace was described as _a one hour page reference trace to a CODASYL database_[[2](#2),[5](#5)].
 
 ![image](https://user-images.githubusercontent.com/12851828/193493600-c612e1cd-f711-475a-b925-9bafdb367c89.png)
 
@@ -51,3 +51,5 @@ Results for the OLTP trace are show below. The OLTP trace was described as _a on
 [LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance](http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf)    
 <a id="4">[4]</a> 
 [TinyLFU: A Highly Efficient Cache Admission Policy](https://arxiv.org/pdf/1512.00727.pdf)   
+<a id="5">[5]</a> 
+[2Q: A Low Overhead High Performance Buffer Management Replacement Algorithm](https://www.vldb.org/conf/1994/P439.PDF)
