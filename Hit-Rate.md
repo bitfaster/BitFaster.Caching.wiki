@@ -4,7 +4,7 @@ This replicates the test suite used in Java's popular [Caffeine](https://github.
 
 ## Wikibench
 
-The result of replaying 45 million web requests from the September 2007 [Wikibench](http://www.wikibench.eu/) dataset is shown below. The trace files used are [1190153705](http://www.wikibench.eu/wiki/2007-09/wiki.1190153705.gz), [1190157306](http://www.wikibench.eu/wiki/2007-09/wiki.1190157306.gz), [1190160907](http://www.wikibench.eu/wiki/2007-09/wiki.1190160907.gz), [1190164508](http://www.wikibench.eu/wiki/2007-09/wiki.1190164508.gz), [1190168109](http://www.wikibench.eu/wiki/2007-09/wiki.1190168109.gz).
+The result of replaying 45 million web requests from the September 2007 [Wikibench](http://www.wikibench.eu/) dataset is shown below [[4]](#4). The trace files used are [1190153705](http://www.wikibench.eu/wiki/2007-09/wiki.1190153705.gz), [1190157306](http://www.wikibench.eu/wiki/2007-09/wiki.1190157306.gz), [1190160907](http://www.wikibench.eu/wiki/2007-09/wiki.1190160907.gz), [1190164508](http://www.wikibench.eu/wiki/2007-09/wiki.1190164508.gz), [1190168109](http://www.wikibench.eu/wiki/2007-09/wiki.1190168109.gz).
 
 ![image](https://user-images.githubusercontent.com/12851828/193492784-e8ea0d02-a68b-4347-b53a-532c0297b11f.png)
 
@@ -48,4 +48,6 @@ Results for the OLTP trace are show below. The OLTP trace was described as _a on
 <a id="2">[2]</a> 
 [ARC: A Self-Tuning, Low Overhead Replacement Cache](https://www.usenix.org/legacy/events/fast03/tech/full_papers/megiddo/megiddo.pdf).   
 <a id="3">[3]</a> 
-[LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance](http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf)   
+[LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance](http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf)    
+<a id="4">[4]</a> 
+[TinyLFU: A Highly Efficient Cache Admission Policy](https://arxiv.org/pdf/1512.00727.pdf)   
