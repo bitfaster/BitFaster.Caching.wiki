@@ -11,7 +11,7 @@ The result of replaying 45 million web requests from the September 2007 [Wikiben
 
 ## Glimpse
 
-_Glimpse is a text information retrieval utility trace. The total size of text files used as input is roughly 50MB._ The trace is mirrored here: [gli.trace.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/gli.trace.gz).
+_Glimpse is a text information retrieval utility trace. The total size of text files used as input is roughly 50MB._[[1]](#1) The trace is mirrored here: [gli.trace.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/gli.trace.gz).
 
 The results from the glimpse trace are shown below. Glimpse uses looping access pattern.
 
@@ -42,7 +42,10 @@ Results for the OLTP trace are show below. The OLTP trace was described as _"a o
 ![image](https://user-images.githubusercontent.com/12851828/193489562-a41bd619-7b79-4b4e-bbe1-066a5af8c327.png)
 
 ## References
-1. [The LRU-K Page Replacement Algorithm For Database Disk Buffering](https://www.cs.cmu.edu/~natassa/courses/15-721/papers/p297-o_neil.pdf)
-2. [ARC: A Self-Tuning, Low Overhead Replacement Cache](https://www.usenix.org/legacy/events/fast03/tech/full_papers/megiddo/megiddo.pdf).
-3. [LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance](http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf)
 
+<a id="1">[1]</a> 
+[The LRU-K Page Replacement Algorithm For Database Disk Buffering](https://www.cs.cmu.edu/~natassa/courses/15-721/papers/p297-o_neil.pdf).   
+<a id="2">[2]</a> 
+[ARC: A Self-Tuning, Low Overhead Replacement Cache](https://www.usenix.org/legacy/events/fast03/tech/full_papers/megiddo/megiddo.pdf).   
+<a id="3">[3]</a> 
+[LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance](http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf)   
