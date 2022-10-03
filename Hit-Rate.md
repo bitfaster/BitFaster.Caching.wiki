@@ -21,7 +21,7 @@ The results from the glimpse trace are shown below. Glimpse uses looping access 
 
 The ARC database trace is available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and is mirrored here: [DS1.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/DS1.lis.gz).
 
-Results for the OLTP trace are show below. The OLTP trace was described as _"a database server running at a commercial site running an ERP application on top of a commercial database."_
+Results for the OLTP trace are show below. The OLTP trace was described as _"a database server running at a commercial site running an ERP application on top of a commercial database."_[[2]](#2)
 
 ![image](https://user-images.githubusercontent.com/12851828/189510605-326b2677-f09b-40da-bc69-e7394ef760e6.png)
 
@@ -29,7 +29,7 @@ Results for the OLTP trace are show below. The OLTP trace was described as _"a d
 
 The ARC search traces are available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and are mirrored here: [S1.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S1.lis.gz), [S2.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S2.lis.gz), [S3.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/S3.lis.gz).
 
-Results for the S3 trace are shown below, the search traces are described as _"disk read accesses initiated by a large commercial search engine in response to various web search requests."_
+Results for the S3 trace are shown below, the search traces are described as _"disk read accesses initiated by a large commercial search engine in response to various web search requests."_[[2]](#2)
 
 ![image](https://user-images.githubusercontent.com/12851828/189510600-02b67837-43b4-436c-8a44-43f665f01231.png)
 
@@ -37,7 +37,7 @@ Results for the S3 trace are shown below, the search traces are described as _"d
 
 The ARC OLTP trace is available from [Dharmendra S. Modha's IBM page](https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700) and is mirrored here: [OLTP.lis.gz](https://github.com/bitfaster/cache-datasets/releases/download/v1.0/OLTP.lis.gz).
 
-Results for the OLTP trace are show below. The OLTP trace was described as _"a one hour page reference trace to a CODASYL database."_
+Results for the OLTP trace are show below. The OLTP trace was described as _"a one hour page reference trace to a CODASYL database."_[[2]](#2)
 
 ![image](https://user-images.githubusercontent.com/12851828/193489562-a41bd619-7b79-4b4e-bbe1-066a5af8c327.png)
 
