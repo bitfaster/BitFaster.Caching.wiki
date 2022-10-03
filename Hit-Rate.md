@@ -39,7 +39,7 @@ The ARC OLTP trace is available from [Dharmendra S. Modha's IBM page](https://re
 
 Results for the OLTP trace are show below. The OLTP trace was described as _a one hour page reference trace to a CODASYL database_[[2]](#2).
 
-![image](https://user-images.githubusercontent.com/12851828/193489562-a41bd619-7b79-4b4e-bbe1-066a5af8c327.png)
+![image](https://user-images.githubusercontent.com/12851828/193493600-c612e1cd-f711-475a-b925-9bafdb367c89.png)
 
 ## References
 
