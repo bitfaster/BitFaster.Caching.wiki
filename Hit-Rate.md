@@ -22,7 +22,7 @@ _Glimpse is a text information retrieval utility trace. The total size of text f
 
 The results from the glimpse trace are shown below. Glimpse uses looping access pattern.
 
-![image](https://user-images.githubusercontent.com/12851828/189510594-b5daff38-bea2-48f4-a672-916d60fcfdd9.png)
+![image](https://user-images.githubusercontent.com/12851828/193489178-b19c7945-312a-463c-b6d7-08373bc2df4b.png)
 
 ## ARC Database
 
