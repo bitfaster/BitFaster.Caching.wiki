@@ -6,7 +6,7 @@ This replicates the test suite used in Java's popular [Caffeine](https://github.
 
 The result of replaying 45 million web requests from the September 2007 [Wikibench](http://www.wikibench.eu/) dataset is shown below. The trace files used are [1190153705](http://www.wikibench.eu/wiki/2007-09/wiki.1190153705.gz), [1190157306](http://www.wikibench.eu/wiki/2007-09/wiki.1190157306.gz), [1190160907](http://www.wikibench.eu/wiki/2007-09/wiki.1190160907.gz), [1190164508](http://www.wikibench.eu/wiki/2007-09/wiki.1190164508.gz), [1190168109](http://www.wikibench.eu/wiki/2007-09/wiki.1190168109.gz).
 
-![image](https://user-images.githubusercontent.com/12851828/189510586-942f49b9-367e-44a0-afb5-5f6757d5b427.png)
+![image](https://user-images.githubusercontent.com/12851828/193492784-e8ea0d02-a68b-4347-b53a-532c0297b11f.png)
 
 
 ## Glimpse
