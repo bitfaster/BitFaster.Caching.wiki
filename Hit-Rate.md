@@ -31,7 +31,8 @@ The ARC search traces are available from [Dharmendra S. Modha's IBM page](https:
 
 Results for the S3 trace are shown below, the search traces are described as _disk read accesses initiated by a large commercial search engine in response to various web search requests_[[2]](#2).
 
-![image](https://user-images.githubusercontent.com/12851828/189510600-02b67837-43b4-436c-8a44-43f665f01231.png)
+![image](https://user-images.githubusercontent.com/12851828/193515662-664529d0-768a-48da-b4f8-12aa0b7bdb93.png)
+
 
 ## ARC OLTP
 
