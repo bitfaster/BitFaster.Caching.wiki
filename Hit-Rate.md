@@ -1,4 +1,4 @@
-Below we compare LRU, MemoryCache, ConcurrentLru (TU-Q) and ConcurrentLfu (W-TinyLfu) hit rate using several well-known traces from the literature.
+Below we compare LRU, MemoryCache, ConcurrentLru (TU-Q) and ConcurrentLfu (W-TinyLfu) hit rate using several well-known traces from the literature. The program used to conduct the tests is [here](https://github.com/bitfaster/BitFaster.Caching/tree/main/BitFaster.Caching.HitRateAnalysis).
 
 This replicates the test suite used in Java's popular [Caffeine](https://github.com/ben-manes/caffeine/wiki/Efficiency) library.
 
