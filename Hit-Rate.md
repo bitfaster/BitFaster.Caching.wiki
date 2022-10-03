@@ -41,6 +41,18 @@ Results for the OLTP trace are show below. The OLTP trace was described as _a on
 
 ![image](https://user-images.githubusercontent.com/12851828/193493600-c612e1cd-f711-475a-b925-9bafdb367c89.png)
 
+## Scan resistance
+
+The charts below are based on a sequential scan through all keys interleaved with keys from a [Zipfian distribution](https://en.wikipedia.org/wiki/Zipf%27s_law), with parameter *s* = 0.5 and *s* = 0.86 respectively. If there are *N* items, the probability of accessing an item numbered *i* or less is (*i* / *N*)^*s*. This replicates a similar test found in [[5]](#5).
+
+Here *N* = 50,000, and we take 1 million sample keys. This test was repeated with the cache configured to different sizes expressed as a percentage *N* (e.g. 10% would be a cache with a capacity 5000). 
+
+![image](https://user-images.githubusercontent.com/12851828/193498650-87b0e8b2-1f45-4295-81e5-a6c2c2659a8d.png)
+
+![image](https://user-images.githubusercontent.com/12851828/193498661-a367dac9-8c3e-49da-97fd-62365c75961d.png)
+
+
+
 ## References
 
 <a id="1">[1]</a> 
