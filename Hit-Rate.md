@@ -23,7 +23,8 @@ The ARC database trace is available from [Dharmendra S. Modha's IBM page](https:
 
 Results for the OLTP trace are show below. The OLTP trace was described as _a database server running at a commercial site running an ERP application on top of a commercial database_[[2]](#2).
 
-![image](https://user-images.githubusercontent.com/12851828/189510605-326b2677-f09b-40da-bc69-e7394ef760e6.png)
+![image](https://user-images.githubusercontent.com/12851828/193951738-91e9b76a-6ed3-44c5-aaf8-c1ab67f523ff.png)
+
 
 ## ARC Search (S3)
 
