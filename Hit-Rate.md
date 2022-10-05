@@ -45,6 +45,8 @@ Results for the OLTP trace are show below. The OLTP trace was described as _a on
 
 ## Scan resistance
 
+A scan is a sequence of one-time access requests. Scans can cause cache pollution, evicting popular cache entries by replacing them with less popular items and thereby reducing hit rate. A cache is scan-resistant when it allows one-time sequential requests to pass through without polluting the cache.
+
 The charts below are based on a sequential scan through all keys interleaved with keys from a [Zipfian distribution](https://en.wikipedia.org/wiki/Zipf%27s_law), with parameter *s* = 0.5 and *s* = 0.86 respectively. If there are *N* items, the probability of accessing an item numbered *i* or less is (*i* / *N*)^*s*. This replicates a similar test found in [[5]](#5).
 
 Here *N* = 50,000, and we take 1 million sample keys. This test was repeated with the cache configured to different sizes expressed as a percentage *N* (e.g. 10% would be a cache with a capacity 5000). 
