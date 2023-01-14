@@ -39,7 +39,7 @@ string keys = string.Join(", ", cache.Keys); // "c, b, a"
 cache.GetOrAdd("d", k => throw new Exception(k));
 ```
 
-Underneath, a value wrapper similar to `Lazy<T>` is added to the cache to implement the atomic add. During GetOrAdd, first the wrapper is added atomically (there is exactly one wrapper per key in the cache), and then the factory method is invoked against the wrapper within a lock similar to Lazy (factory method invocation is serialized by a lock and completes atomically). 
+Underneath, a value wrapper similar to `Lazy<T>` is added to the cache. During GetOrAdd, first the wrapper is added (there is exactly one wrapper per key in the cache), and then the factory method is invoked against the wrapper within a lock similar to Lazy (factory method invocation is serialized by a lock and completes atomically). 
 
 When the factory method throws, the wrapper has already been stored in the cache. Since in this example, the cache capacity is 3, attempting to add **d** to the cache evicts **a** because the cache already contains 3 entries, even though creating **d** did not succeed. Inspecting the cache keys shows this to be the case:
 
@@ -47,6 +47,6 @@ When the factory method throws, the wrapper has already been stored in the cache
 string keys = string.Join(", ", cache.Keys); // "c, b"
 ```
 
-The underlying cache contains partially initialized entry for **d**, but it is not observable through the public API of the cache.
+The underlying cache contains a partially initialized entry for **d**, but it is not observable through the public API of the cache.
 
 This approach favors high concurrent throughput and lower latency in the normal case, at the expense of cache pollution in the exception case. Locks are only taken when executing the value factory, and there is always one lock per key avoiding unnecessary contention.
