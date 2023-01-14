@@ -1,6 +1,6 @@
 `ConcurrentLruCore` features injectable behaviors defined as structs. Structs are subject to special JIT optimizations, and the .NET JIT compiler can inline, eliminate dead code and propogate JIT time constants based on structs. Using this technique, `ConcurrentLruCore` can be customized to support LRU and TLRU policies without compromising execution speed.
 
-### Example: TemplateConcurrentLru.TryGet
+### Example: ConcurrentLruCore.TryGet
 
 This is the source code for the TryGet method. It calls into two value type generic type arguments: policy (1) and hitcounter (2). 
 
