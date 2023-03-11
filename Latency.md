@@ -13,7 +13,7 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 - `ClassicLru` must maintain item order, and is internally splicing the fetched item to the head (MRU position) of the linked list.
 - Both the older runtime `MemoryCache` and new extensions memory cache are tested. Since the key is an integer, the runtime cache must convert to a string and the extensions version must box the integer, hence there are memory allocations).
 
-![image](https://user-images.githubusercontent.com/12851828/224458786-99158376-af62-407f-9b76-23e62792671f.png)
+![image](https://user-images.githubusercontent.com/12851828/224459535-f2df2a0c-d196-4186-bbf2-7ac7cd0f5eb5.png)
 
 <details> 
 <summary>Tabular Benchmark Data</summary>
