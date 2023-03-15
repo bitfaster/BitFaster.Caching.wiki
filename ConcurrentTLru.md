@@ -6,7 +6,7 @@ The `ConcurrentTLru` API is identical to [ConcurrentLru](https://github.com/bitf
 
 ### Constructor
 ```c#
-int capacity = 666;
+int capacity = 128;
 TimeSpan ttl = TimeSpan.FromMinutes(5); // items expire after 5 minutes
 var lru = new ConcurrentTLru<int, SomeItem>(capacity, ttl);
 ```
@@ -24,26 +24,39 @@ Note that expired items are not eagerly evicted when the cache is below capacity
 
 # Why is ConcurrentTLru slower than ConcurrentLru?
 
-On every lookup, item age is calculated and compared to the TTL. Internally, this results in a call to `Stopwatch.GetTimestamp()`, which is relatively expensive compared to the dictionary lookup that fetches the item.
+On every lookup, item age is calculated and compared to the time to live (TTL). If the item has expired it is discarded, and in the case of GetOrAdd the value factory is invoked to create a new item. This results in an API call to determine the current time.
 
-It is possible to get a considerable speedup using Environment.TickCount. However, this is based on a 32bit int that can only be used reliably for 49.8 days.
+To get the lowest lookup latency without sacrificing correctness, each build target uses a different underlying time API:
+
+- On the .NET Core 3.0 and .NET 6.0 build targets, Environment.TickCount64 is the default clock. This has significantly lower latency but is less precise than Stopwatch.GetTimestamp.
+- On the .NET Standard build target, Stopwatch.GetTimestamp is used by default since the 32-bit Environment.TickCount will become unreliable after 49.8 days.
+
+These defaults were chosen based on the characteristics of the four different time APIs in .NET:
+
+- [DateTime.UtcNow](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.utcnow)/[DateTimeOffset.UtcNow](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset.utcnow), which is based on [GetSystemTimeAsFileTime](http://msdn.microsoft.com/en-us/library/ms724397.aspx)() WinAPI function and has a precision of 15ms and call latency of about 25ns. The system can periodically refresh the time by synchronizing with a time source, so this is subject to being reset.
+- [Environment.TickCount](https://learn.microsoft.com/en-us/dotnet/api/system.environment.tickcount), which is based on [GetTickCount()](http://msdn.microsoft.com/en-us/library/ms724408.aspx) WinAPI function and has a precision of 15.6ms and about 1.5 ns overhead per call, but is represented by 32-bit unsigned integer (so will wrap after 49 days).
+- [Environment.TickCount64](https://learn.microsoft.com/en-us/dotnet/api/system.environment.tickcount64), the 64-bit version of Environment.TickCount added in .NET Core 3.0. This has the low latency of the 32-bit API, but will take 292,277,266 years to wrap around, so for practical purposes it will never wrap.
+- [Stopwatch.GetTimestamp](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.stopwatch.gettimestamp), which is based on [QueryPerformanceCounter()](http://msdn.microsoft.com/en-us/library/ms644904.aspx) WinAPI function, has a precision of <1us and a call latency of about 15ns. [QPC](https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps?redirectedfrom=MSDN) is independent of, and isn't synchronized to, any external time reference. 
+
+[This benchmark](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching.Benchmarks/TimeBenchmarks.cs) result gives an overview of relative call latency:
 
 |               Method |            Runtime |      Mean | Ratio |
 |--------------------- |------------------- |----------:|------:|
 |       DateTimeUtcNow |           .NET 6.0 | 24.545 ns |  1.00 |
-| EnvironmentTickCount |           .NET 6.0 |  1.624 ns |  0.06 |
-|  StopWatchGetElapsed |           .NET 6.0 | 16.349 ns |  0.67 |
+|   EnvironmentTickCount |           .NET 6.0 |  1.830 ns |  0.07 |
+| EnvironmentTickCount64 |           .NET 6.0 |  1.843 ns |  0.07 |
+|  StopWatchTimestamp |           .NET 6.0 | 16.349 ns |  0.67 |
 |                      |                    |           |       |
 |       DateTimeUtcNow | .NET Framework 4.8 | 57.072 ns |  1.00 |
 | EnvironmentTickCount | .NET Framework 4.8 |  1.577 ns |  0.03 |
-|  StopWatchGetElapsed | .NET Framework 4.8 | 25.015 ns |  0.44 |
+|  StopWatchTimestamp | .NET Framework 4.8 | 25.015 ns |  0.44 |
 
-Stopwatch is used by default because it is the fastest method that gives reliable expiry in all cases.
 
-If your process is guaranteed to run for less than 49.8 days, you can create a TLru with [TickCountLruItem](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TickCountLruItem.cs) and [TlruTicksPolicy](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TlruTicksPolicy.cs) like this:
+
+On .NET Standard, it is possible to switch to Environment.TickCount by creating a TLRU with [TickCountLruItem](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TickCountLruItem.cs) and [TlruTicksPolicy](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TlruTicksPolicy.cs) like this:
 
 ```c#
-public sealed class CustomTLru<K, V> : TemplateConcurrentLru<K, V, TickCountLruItem<K, V>, TLruTicksPolicy<K, V>, TelemetryPolicy<K, V>>
+public sealed class CustomTLru<K, V> : ConcurrentLruCore<K, V, TickCountLruItem<K, V>, TLruTicksPolicy<K, V>, TelemetryPolicy<K, V>>
 {
     public CustomTLru(int capacity, TimeSpan timeToLive)
         : base(concurrencyLevel, capacity, EqualityComparer<K>.Default, new TLruTicksPolicy<K, V>(timeToLive), default)
