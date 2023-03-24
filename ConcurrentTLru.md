@@ -20,7 +20,7 @@ lru.Policy.ExpireAfterWrite.Value.TrimExpired(); // remove all expired items
 
 `ConcurrentTLru` uses the same core algorithm as `ConcurrentLru`, described [here](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru#how-it-works). In addition, the TLru item eviction policy evaluates the age of an item on each lookup (i.e. `TryGet`/`GetOrAdd`/`GetOrAddAsync`), and if the item has expired it will be discarded _at lookup time_. Expired items can also be discarded if the cache is at capacity and new items are added. When a new item is added, existing items may transition from hot to warm to cold, and expired items can be evicted at these transition points. 
 
-Note that expired items are not eagerly evicted when the cache is below capacity, since there is no background thread performing cleanup. Thus, TLru provides a mechanism to bound the staleness of read items, and there is no forceful eviction of stale items until capacity is reached.
+Note that expired items are not eagerly evicted when the cache is below capacity, since there is no background thread performing cleanup. Thus, TLru provides a mechanism to implement eventual consistency, and there is no forceful eviction of stale items until capacity is reached.
 
 # Why is ConcurrentTLru slower than ConcurrentLru?
 
