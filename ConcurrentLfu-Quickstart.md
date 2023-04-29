@@ -14,6 +14,7 @@ bool success1 = lfu.TryGet(1, out var value);
 var value1 = lfu.GetOrAdd(1, (k) => new SomeItem(k));
 var value2 = lfu.GetOrAdd(1, (k, arg) => new SomeItem(k, arg), new Arg());
 var value3 = await lfu.GetOrAddAsync(0, (k) => Task.FromResult(new SomeItem(k)));
+var value4 = await lfu.GetOrAddAsync(0, (k, arg) => Task.FromResult(new SomeItem(k, arg)), new Arg());
 ```
 ### Removing Items
 ```c#
