@@ -16,7 +16,8 @@ var lru = new ConcurrentLru<int, SomeItem>(capacity);
 ```c#
 bool success1 = lru.TryGet(1, out var value);
 var value1 = lru.GetOrAdd(1, (k) => new SomeItem(k));
-var value2 = await lru.GetOrAddAsync(0, (k) => Task.FromResult(new SomeItem(k)));
+var value2 = lru.GetOrAdd(1, (k, arg) => new SomeItem(k, arg), new Arg());
+var value3 = await lru.GetOrAddAsync(0, (k) => Task.FromResult(new SomeItem(k)));
 ```
 ### Removing Items
 ```c#
