@@ -1,4 +1,4 @@
-ConcurrentLru is a thread-safe bounded size pseudo LRU. This page describes how to use the ConcurrentLru, and how it is implemented.
+ConcurrentLru is a thread-safe bounded size pseudo LRU.
 
 # Quickstart
 ConcurrentLru is intended to be a drop in replacement for ConcurrentDictionary, but with the benefit of bounded size based on an LRU eviction policy.
