@@ -4,7 +4,7 @@ To avoid races using objects after they have been disposed by the cache, use `IS
 
 ```csharp
 var lru = new ConcurrentLruBuilder<int, SomeDisposable>()
-    .WithCapacity(666)
+    .WithCapacity(128)
     .AsScopedCache()
     .Build();
 var valueFactory = new SomeDisposableValueFactory();
