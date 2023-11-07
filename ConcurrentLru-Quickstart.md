@@ -8,7 +8,7 @@ The code samples below illustrate how to create an LRU then get/remove/update it
 ### Constructor
 
 ```c#
-int capacity = 666;
+int capacity = 128;
 var lru = new ConcurrentLru<int, SomeItem>(capacity);
 ```
 
