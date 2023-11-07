@@ -4,7 +4,7 @@
 ### Constructor
 
 ```c#
-int capacity = 666;
+int capacity = 128;
 var lfu = new ConcurrentLfu<int, SomeItem>(capacity);
 ```
 
