@@ -2,11 +2,11 @@ Use a [cache builder](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-
 
 ## Atomic `GetOrAdd`
 
-To mitigate [cache stampedes](https://en.wikipedia.org/wiki/Cache_stampede), caches can be configured with atomic `GetOrAdd`. When multiple threads attempt to insert a value for the same key, the first caller will invoke `valueFactory` and store the value. Subsequent callers will be blocked and wait until the new value is generated.
+To mitigate [cache stampedes](https://en.wikipedia.org/wiki/Cache_stampede), caches can be configured with atomic `GetOrAdd`. When multiple threads attempt to insert a value for the same key, the first caller will invoke the `valueFactory` and store the value. Subsequent callers will be blocked and wait until the new value is generated.
 
 Atomic `GetOrAdd` is enabled by creating a cache using a [cache builder](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders).
 
-## Default cache behavior matches ConcurrentDictionary
+## Without Atomic `GetOrAdd` cache behavior matches ConcurrentDictionary
 
 By default, both ConcurrentLru and ConcurrentLfu behave the same as [ConcurrentDictionary](https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2.getoradd): writes are not atomic. Modifications to the internal hash map are protected by locks. However, the `valueFactory` delegate is called outside the locks to avoid the problems that can arise from executing unknown code under a lock.
 
