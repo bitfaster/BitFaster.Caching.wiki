@@ -8,7 +8,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
    .Build();
 ```
 
-- Expire after write: absolute
+- Expire after write: absolute. This is the `ConcurrentTLru` policy.
 
 ```cs
 ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
@@ -21,9 +21,9 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
 ```cs
 public class Expiry : IExpiryCalculator<string, int>
 {
-    public Duration GetExpireAfterCreate(string key, int value) => Duration.FromSeconds(10);
+    public Duration GetExpireAfterCreate(string key, int value) => Duration.FromSeconds(value);
     public Duration GetExpireAfterRead(string key, int value, Duration current) => current;
-    public Duration GetExpireAfterUpdate(string key, int value, Duration current) => current;
+    public Duration GetExpireAfterUpdate(string key, int value, Duration current) => k.StartsWith('a') ? current : Duration.FromSeconds(value);
 }
 
 ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
@@ -34,3 +34,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
 Expiration is performed as part of the queue cycling logic whenever a new value is added to the cache. If the turnover of items is low, or there is little cache activity items will remain in the cache.
 
 Expired items can also be removed by calling the TrimExpired method of the appropriate cache policy. This can be done in the background if eager expiry is required. Trim and TrimExpired are both O(n) operations, where n is the number of items in the cache.
+
+```cs
+cache.Policy.ExpireAfter.Value.TrimExpired();
+```
