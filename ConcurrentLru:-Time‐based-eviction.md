@@ -33,7 +33,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
 
 Expiration is performed as part of the queue cycling logic whenever a new value is added to the cache. If the turnover of items is low, or there is little cache activity items will remain in the cache.
 
-Expired items can also be removed by calling the TrimExpired method of the appropriate cache policy. This can be done in the background if eager expiry is required. Trim and TrimExpired are both O(n) operations, where n is the number of items in the cache.
+Expired items can also be removed by calling the `TrimExpired` method of the appropriate cache policy. This can be done in the background if eager expiry is required. `Trim` and `TrimExpired` are both O(n) operations when a time-based eviction policy is used, where n is the number of items in the cache.
 
 ```cs
 cache.Policy.ExpireAfter.Value.TrimExpired();
