@@ -2,9 +2,18 @@
 
 ConcurrentLru approximates LRU item order using three FIFO queues. All queue operations are O(1) lock free to give the best possible performance when used concurrently by multiple threads. Items flow through the queues like this:
 
-<p align="center">
-[[/queues.png|Queues]]
-</p>
+```mermaid
+graph TD
+    new --> hot --> warm --> cold --> evicted
+    warm --> warm
+    hot --> cold
+    cold --> warm
+    style new fill:#0000,stroke:#0000
+    style hot fill:#f00,stroke:#f00
+    style warm fill:#c80,stroke:#e90
+    style cold fill:#00f,stroke:#00f
+    style evicted fill:#0000,stroke:#0000
+```
 
 When an item is fetched, it is first added to the hot queue. When the hot queue is full and an item is fetched, the last item in the hot queue is moved to either warm or cold depending on whether it has been accessed since it was added. The same process is followed for the warm and cold queues. Each time an item is fetched, it is marked as touched. When the queues are cycled, touched items in the warm queue and cold queues are moved back to the head of warm. Untouched items in warm are moved to cold. Untouched items in cold are evicted.
 
