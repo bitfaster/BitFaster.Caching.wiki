@@ -3,7 +3,7 @@
 ConcurrentLru approximates LRU item order using three FIFO queues. All queue operations are O(1) lock free to give the best possible performance when used concurrently by multiple threads. Items flow through the queues like this:
 
 ```mermaid
-graph TD
+graph LR
     new --> hot --> warm --> cold --> evicted
     warm --> warm
     hot --> cold
