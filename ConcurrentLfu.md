@@ -4,12 +4,19 @@
 
 ```mermaid
 graph LR
+    new
+    window
+    subgraph main
+    probation
+    protected
+    end
     new --> window --> probation--> protected 
     protected --> probation
     probation ---> evicted
     window ---> evicted
     style new fill:#0000,stroke:#0000
     style evicted fill:#0000,stroke:#0000
+    style main fill:#eee,stroke:#ddd
 ```
 
 Items proceed through the LRU lists as follows:
