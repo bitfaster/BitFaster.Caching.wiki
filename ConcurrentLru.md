@@ -9,9 +9,9 @@ graph LR
     hot --> cold
     cold --> warm
     style new fill:#0000,stroke:#0000
-    style hot fill:#f00,stroke:#f00
-    style warm fill:#c80,stroke:#e90
-    style cold fill:#00f,stroke:#00f
+    style hot fill:#f00,stroke:#f00,color:#fff
+    style warm fill:#c80,stroke:#e90,color:#fff
+    style cold fill:#00f,stroke:#00f,color:#fff
     style evicted fill:#0000,stroke:#0000
 ```
 
