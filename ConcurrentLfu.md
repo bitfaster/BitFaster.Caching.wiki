@@ -4,8 +4,8 @@
 graph LR
     new --> window --> probation--> protected 
     protected --> probation
-    probation --> evicted
-    window --> evicted
+    probation ---> evicted
+    window ---> evicted
     style new fill:#0000,stroke:#0000
     style evicted fill:#0000,stroke:#0000
 ```
