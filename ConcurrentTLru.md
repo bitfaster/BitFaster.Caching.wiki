@@ -40,17 +40,7 @@ These defaults were chosen based on the characteristics of the four different ti
 
 [This benchmark](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching.Benchmarks/TimeBenchmarks.cs) result gives an overview of relative call latency:
 
-|               Method |            Runtime |      Mean | Ratio |
-|--------------------- |------------------- |----------:|------:|
-|       DateTimeUtcNow |           .NET 6.0 | 24.545 ns |  1.00 |
-|   EnvironmentTickCount |           .NET 6.0 |  1.830 ns |  0.07 |
-| EnvironmentTickCount64 |           .NET 6.0 |  1.843 ns |  0.07 |
-|  StopWatchTimestamp |           .NET 6.0 | 16.349 ns |  0.67 |
-|                      |                    |           |       |
-|       DateTimeUtcNow | .NET Framework 4.8 | 57.072 ns |  1.00 |
-| EnvironmentTickCount | .NET Framework 4.8 |  1.577 ns |  0.03 |
-|  StopWatchTimestamp | .NET Framework 4.8 | 25.015 ns |  0.44 |
-
+![BitFaster Caching Benchmarks TimeBenchmarks](https://github.com/bitfaster/BitFaster.Caching/assets/12851828/522f0560-1158-4d6d-a04e-2a4dfcd491cd)
 
 
 On .NET Standard, it is possible to switch to Environment.TickCount by creating a TLRU with [TickCountLruItem](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TickCountLruItem.cs) and [TlruTicksPolicy](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TlruTicksPolicy.cs) like this:
