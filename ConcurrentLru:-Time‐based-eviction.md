@@ -1,4 +1,4 @@
-`ConcurrentLru` optionally supports 3 modes of time based eviction:
+`ConcurrentLru` optionally supports 3 modes of time-based eviction:
 
 - **Expire after access**: evict after a fixed duration since an entry's most recent read or write. This is equivalent to `MemoryCache`'s sliding expiry, and is useful for data bound to a session that expires due to inactivity.
 
