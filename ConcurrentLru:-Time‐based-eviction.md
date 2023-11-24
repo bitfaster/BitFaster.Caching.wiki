@@ -1,6 +1,6 @@
 `ConcurrentLru` supports 3 modes of time based eviction:
 
-- Expire after access: sliding window
+- Expire after access: evict after a fixed duration since an entry's most recent read or write. This is equivalent to `MemoryCache`'s sliding expiry, and is useful for data bound to a session that expires due to inactivity.
 
 ```cs
 ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
@@ -8,7 +8,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
    .Build();
 ```
 
-- Expire after write: absolute. This is the `ConcurrentTLru` policy.
+- Expire after write: evict after a fixed duration since an entry's creation or most recent replacement. This is similar to `MemoryCache`'s absolute expiry (except expiry time is measured since creation/replacement, rather than in absolute time). This is the policy used in `ConcurrentTLru`.
 
 ```cs
 ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
@@ -16,7 +16,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
    .Build();
 ```
 
-- Expire after: fully configurable
+- Expire after: evict after a duration calculated for each item using the specified IExpiryCalculator. Expiry time is fully configurable, and may be set independently at creation, after a read and after a write.
 
 ```cs
 public class Expiry : IExpiryCalculator<string, int>
