@@ -8,7 +8,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
    .Build();
 ```
 
-- Expire after write: evict after a fixed duration since an entry's creation or most recent replacement. This is similar to `MemoryCache`'s absolute expiry (except expiry time is measured since creation/replacement, rather than in absolute time). This is the policy used in `ConcurrentTLru`.
+- Expire after write: evict after a fixed duration since an entry's creation or most recent replacement. This is similar to `MemoryCache`'s absolute expiry (except expiry time is measured since creation/replacement, rather than in absolute time), and is useful for implementing eventual consistency. This is the policy used in `ConcurrentTLru`.
 
 ```cs
 ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
