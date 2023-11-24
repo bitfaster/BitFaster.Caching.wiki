@@ -16,7 +16,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
    .Build();
 ```
 
-- **Expire after**: evict after a duration calculated for each item using the specified IExpiryCalculator. Expiry time is fully configurable, and may be set independently at creation, after a read and after a write.
+- **Expire after**: evict after a duration calculated for each item using the specified `IExpiryCalculator`. Expiry time is fully configurable, and may be set independently at creation, after a read and after a write.
 
 ```cs
 public class Expiry : IExpiryCalculator<string, int>
