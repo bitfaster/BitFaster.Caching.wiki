@@ -19,7 +19,7 @@ public void ConfigureServices(IServiceCollection services)
     // Register a ConcurrentLru<int, string> as an ICache<int, string> singleton, with a capacity of 666
     services.AddLru<int, string>(builder =>
        builder
-          .WithCapacity(666)
+          .WithCapacity(128)
           .Build());
 
     // ...
