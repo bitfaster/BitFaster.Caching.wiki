@@ -34,18 +34,22 @@ sequenceDiagram
     participant Lifetime A
     participant Lifetime B
     Thread A->>Lifetime A: A calls ScopedGetOrAdd, creates lifetime
+    activate Lifetime A
     Lifetime A-->> Scope: lifetime creates scope, A holds ref
     activate Scope
     Scope-->>Object: create object
     activate Object
     Thread B->>Lifetime B: B calls ScopedGetOrAdd, creates lifetime
+    activate Lifetime B
     Lifetime B-->> Scope: B holds ref
     Thread A->>Object: Thread A uses the object
     Lifetime A->>Thread A: A disposes lifetime
     Lifetime A--x Scope: lifetime de-refs scope
+    deactivate Lifetime A
     Thread B->>Object: Thread B uses the object
     Lifetime B->>Thread B: B disposes lifetime
     Lifetime B--x Scope: B de-refs scope
+    deactivate Lifetime B
     Scope--xObject: dispose object
     deactivate Object
     deactivate Scope
