@@ -24,24 +24,36 @@ class SomeDisposableValueFactory
 }
 ```
 
-In the following sequence of operations, Threads A and B both lookup an IDisposable object from the cache and hold a lifetime. Each thread's lifetime instance ensures that the object is alive until all threads have disposed their lifetime:
+In the following sequence of operations, Threads A and B both lookup an IDisposable object from the cache and hold a lifetime. Thread C then deletes the object from the cache while it is in use. Each thread's lifetime instance ensures that the object is alive until all threads have disposed their lifetime.
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant Thread A
     participant Thread B
+    participant Thread C
+    participant Cache
+    participant Scope
+    participant Lifetime Cache    
     participant Lifetime A
     participant Lifetime B
-    Thread A->>Lifetime A: A calls ScopedGetOrAdd, creates lifetime
-    activate Lifetime A
-    Lifetime A-->> Scope: lifetime creates scope, A holds ref
-    activate Scope
+    Thread A->>Cache: A calls ScopedGetOrAdd
+    Cache->>Scope: create scope
+    activate Scope 
     Scope-->>Object: create object
     activate Object
-    Thread B->>Lifetime B: B calls ScopedGetOrAdd, creates lifetime
+    Cache-->Lifetime Cache: cache holds lifetime
+    activate Lifetime Cache
+    Cache-->Lifetime A: creates A's lifetime
+    activate Lifetime A
+    Lifetime A-->> Thread A: A holds lifetime
+    Thread B->>Cache: B calls ScopedGetOrAdd
+    Cache-->Lifetime B: creates B's lifetime
     activate Lifetime B
-    Lifetime B-->> Scope: B holds ref
+    Lifetime B-->> Thread B: B holds lifetime
+    Thread C->>Cache: Delete the object
+    Cache--xLifetime Cache: disposes lifetime
+    deactivate Lifetime Cache
     Thread A->>Object: Thread A uses the object
     Lifetime A->>Thread A: A disposes lifetime
     Lifetime A--x Scope: lifetime de-refs scope
