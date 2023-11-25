@@ -2,7 +2,7 @@ BitFaster.Caching is a high performance in-memory caching library for .NET.
 
 # Why BitFaster.Caching?
 
-BitFaster.Caching provides bounded size caches with a focus on [performance](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance) to address the limitations of .NET's MemoryCache (either [System.Runtime.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.caching.memorycache) or more recently [Microsoft.Extensions.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache)).
+BitFaster.Caching provides bounded size caches with a focus on [performance](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance) to address the limitations of .NET's built in MemoryCache ([Microsoft.Extensions.Caching.MemoryCache](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache)).
 
 BitFaster.Caching provides:
 
