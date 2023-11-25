@@ -10,6 +10,10 @@ For `ConcurrentLfu` metrics are always enabled since the buffered reads and writ
 
 To retrieve metrics from the cache, use the `Metrics` property.
 
+```cs
+long hits = lru.Metrics.Value.Hits;
+```
+
 ### Available metrics
 
 - Hit count
