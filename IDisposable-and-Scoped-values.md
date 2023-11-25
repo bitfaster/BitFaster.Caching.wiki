@@ -51,8 +51,8 @@ sequenceDiagram
     Cache-->Lifetime B: creates B's lifetime
     activate Lifetime B
     Lifetime B-->> Thread B: B holds lifetime
-    Thread C->>Cache: Delete the object
-    Cache--xLifetime Cache: disposes lifetime
+    Thread C->>Cache: C calls TryRemove
+    Cache--xLifetime Cache: Cache removes the object and disposes lifetime
     deactivate Lifetime Cache
     Thread A->>Object: Thread A uses the object
     Lifetime A->>Thread A: A disposes lifetime
