@@ -13,34 +13,39 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 - `ClassicLru` must maintain item order, and is internally splicing the fetched item to the head (MRU position) of the linked list.
 - Both the older runtime `MemoryCache` and new extensions memory cache are tested. Since the key is an integer, the runtime cache must convert to a string and the extensions version must box the integer, hence there are memory allocations).
 
-![image](https://user-images.githubusercontent.com/12851828/224459535-f2df2a0c-d196-4186-bbf2-7ac7cd0f5eb5.png)
+![BitFaster Caching Benchmarks LruJustGetOrAdd- NET 6 0-columnchart](https://github.com/bitfaster/BitFaster.Caching/assets/12851828/a9836fd0-d8dc-4510-b900-6e64b99348d3)
+
 
 <details> 
 <summary>Tabular Benchmark Data</summary>
 
-|                   Method |            Runtime |       Mean |    StdDev | Ratio | Allocated |
+| Method                   | Runtime            | Mean       | StdDev    | Ratio | Allocated |
 |------------------------- |------------------- |-----------:|----------:|------:|----------:|
-|     ConcurrentDictionary |           .NET 6.0 |   7.414 ns | 0.2003 ns |  1.00 |         - |
-|        FastConcurrentLru |           .NET 6.0 |  10.132 ns | 0.1374 ns |  1.36 |         - |
-|            ConcurrentLru |           .NET 6.0 |  16.768 ns | 0.3520 ns |  2.26 |         - |
-|            AtomicFastLru |           .NET 6.0 |  20.682 ns | 0.3037 ns |  2.78 |         - |
-|       FastConcurrentTLru |           .NET 6.0 |  12.261 ns | 0.1368 ns |  1.65 |         - |
-|           ConcurrentTLru |           .NET 6.0 |  18.277 ns | 0.4559 ns |  2.46 |         - |
-|            ConcurrentLfu |           .NET 6.0 |  30.369 ns | 0.9932 ns |  4.11 |         - |
-|               ClassicLru |           .NET 6.0 |  49.094 ns | 0.5863 ns |  6.59 |         - |
-|    RuntimeMemoryCacheGet |           .NET 6.0 | 114.814 ns | 1.3774 ns | 15.41 |      32 B |
-| ExtensionsMemoryCacheGet |           .NET 6.0 |  64.554 ns | 3.0551 ns |  8.57 |      24 B |
+| ConcurrentDictionary     | .NET 6.0           |   7.169 ns | 0.0791 ns |  1.00 |         - |
+| FastConcurrentLru        | .NET 6.0           |   8.750 ns | 0.0390 ns |  1.22 |         - |
+| ConcurrentLru            | .NET 6.0           |  15.027 ns | 0.2593 ns |  2.10 |         - |
+| AtomicFastLru            | .NET 6.0           |  21.706 ns | 0.9389 ns |  3.07 |         - |
+| FastConcurrentTLru       | .NET 6.0           |  12.559 ns | 0.2071 ns |  1.76 |         - |
+| FastConcLruAfterAccess   | .NET 6.0           |  11.919 ns | 0.1627 ns |  1.66 |         - |
+| FastConcLruAfter         | .NET 6.0           |  15.720 ns | 2.0918 ns |  2.26 |         - |
+| ConcurrentTLru           | .NET 6.0           |  16.949 ns | 0.1484 ns |  2.37 |         - |
+| ConcurrentLfu            | .NET 6.0           |  23.589 ns | 0.2951 ns |  3.30 |         - |
+| ClassicLru               | .NET 6.0           |  44.810 ns | 0.5894 ns |  6.26 |         - |
+| RuntimeMemoryCacheGet    | .NET 6.0           | 135.328 ns | 4.1732 ns | 19.08 |      32 B |
+| ExtensionsMemoryCacheGet | .NET 6.0           |  50.453 ns | 1.2636 ns |  7.11 |      24 B |
 |                          |                    |            |           |       |           |
-|     ConcurrentDictionary | .NET Framework 4.8 |  14.250 ns | 0.2224 ns |  1.00 |         - |
-|        FastConcurrentLru | .NET Framework 4.8 |  15.120 ns | 0.3588 ns |  1.07 |         - |
-|            ConcurrentLru | .NET Framework 4.8 |  23.980 ns | 0.5742 ns |  1.69 |         - |
-|            AtomicFastLru | .NET Framework 4.8 |  38.954 ns | 0.5826 ns |  2.74 |         - |
-|       FastConcurrentTLru | .NET Framework 4.8 |  45.314 ns | 0.8630 ns |  3.19 |         - |
-|           ConcurrentTLru | .NET Framework 4.8 |  48.843 ns | 0.4182 ns |  3.42 |         - |
-|            ConcurrentLfu | .NET Framework 4.8 |  54.933 ns | 0.9048 ns |  3.86 |         - |
-|               ClassicLru | .NET Framework 4.8 |  60.762 ns | 1.1949 ns |  4.27 |         - |
-|    RuntimeMemoryCacheGet | .NET Framework 4.8 | 288.522 ns | 3.1063 ns | 20.26 |      32 B |
-| ExtensionsMemoryCacheGet | .NET Framework 4.8 | 123.936 ns | 1.0675 ns |  8.70 |      24 B |
+| ConcurrentDictionary     | .NET Framework 4.8 |  15.212 ns | 0.0514 ns |  1.00 |         - |
+| FastConcurrentLru        | .NET Framework 4.8 |  16.007 ns | 0.1257 ns |  1.05 |         - |
+| ConcurrentLru            | .NET Framework 4.8 |  19.723 ns | 0.2037 ns |  1.29 |         - |
+| AtomicFastLru            | .NET Framework 4.8 |  30.607 ns | 0.2735 ns |  2.01 |         - |
+| FastConcurrentTLru       | .NET Framework 4.8 |  50.051 ns | 0.3676 ns |  3.29 |         - |
+| FastConcLruAfterAccess   | .NET Framework 4.8 |  48.976 ns | 0.4488 ns |  3.23 |         - |
+| FastConcLruAfter         | .NET Framework 4.8 |  50.478 ns | 0.3402 ns |  3.32 |         - |
+| ConcurrentTLru           | .NET Framework 4.8 |  50.059 ns | 0.1214 ns |  3.29 |         - |
+| ConcurrentLfu            | .NET Framework 4.8 |  41.095 ns | 0.8555 ns |  2.72 |         - |
+| ClassicLru               | .NET Framework 4.8 |  55.754 ns | 0.2141 ns |  3.67 |         - |
+| RuntimeMemoryCacheGet    | .NET Framework 4.8 | 291.193 ns | 1.5455 ns | 19.16 |      32 B |
+| ExtensionsMemoryCacheGet | .NET Framework 4.8 |  93.258 ns | 0.8944 ns |  6.14 |      24 B |
 
 </details>
 
