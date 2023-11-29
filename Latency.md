@@ -11,7 +11,7 @@ In this test the same items are fetched repeatedly, no items are evicted. Repres
 - The `ConcurrentLru` family does not move items in the queues, it is just marking as accessed for pure cache hits and is therefore very fast. This test highlights the difference in performance between `FastConcurrentLru`, `ConcurrentLru`, a `FastConcurrentLru` with atomic GetOrAdd (AtomicFastLru) and `ConcurrentTLru`. All share the same underlying cache algorithm but have successively more features enabled.
 - `ConcurrentLfu` is performing a dictionary lookup and logging the read in the read buffer. It has been configured with the BackgroundThreadScheduler in this test.
 - `ClassicLru` must maintain item order, and is internally splicing the fetched item to the head (MRU position) of the linked list.
-- Both the older runtime `MemoryCache` and new extensions memory cache are tested. Since the key is an integer, the runtime cache must convert to a string and the extensions version must box the integer, hence there are memory allocations).
+- Both the older runtime `MemoryCache` and new extensions memory cache are tested using v8.0.0. Since the key is an integer, the runtime cache must convert to a string and the extensions version must box the integer, hence there are memory allocations).
 
 ![BitFaster Caching Benchmarks LruJustGetOrAdd- NET 6 0-columnchart](https://github.com/bitfaster/BitFaster.Caching/assets/12851828/a9836fd0-d8dc-4510-b900-6e64b99348d3)
 
