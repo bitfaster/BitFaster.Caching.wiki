@@ -78,7 +78,9 @@ var lru = new ConcurrentLruBuilder<int, Disposable>()
 | [WithAtomicGetOrAdd](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd)     | Execute the cache's GetOrAdd method atomically, such that it is applied at most once per key. Other threads attempting to update the same key will be blocked until value factory completes. Incurs a small performance penalty. |
 | WithCapacity           |Sets the maximum number of values to keep in the cache. If more items than this are added, the cache eviction policy will determine which values to remove. If omitted, the default capacity is 128. |
 | [WithMetrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics)            | Collect cache metrics, such as Hit rate. Metrics have a small performance penalty. |
+| [WithExpireAfterAccess](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru:-Time%E2%80%90based-eviction)   | Evict after a fixed duration since an entry's most recent read or write. |
 | [WithExpireAfterWrite](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentTLru)   | Evict after a fixed duration since an entry's creation or most recent replacement. The underlying cache used is `ConcurrentTLru`. |
+| [WithExpireAfter](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru:-Time%E2%80%90based-eviction)   | Evict after a duration calculated for each item using the specified `IExpiryCalculator`. Expiry time is fully configurable, and may be set independently at creation, after a read and after a write.. |
 | WithKeyComparer        | Use the specified equality comparison implementation to compare keys. If omitted the default comparer is `EqualityComparer<K>.Default`. |
 | WithConcurrencyLevel   | Sets the estimated number of threads that will update the cache concurrently. If omitted, the default concurrency level is `Environment.ProcessorCount`. |
 
