@@ -85,7 +85,7 @@ var lru = new ConcurrentLruBuilder<int, Disposable>()
 | WithConcurrencyLevel   | Sets the estimated number of threads that will update the cache concurrently. If omitted, the default concurrency level is `Environment.ProcessorCount`. |
 
 
-## Expiry policy option compatibility
+## Eviction policy compatibility
 
 The table below summarizes which cache options are compatible with each eviction policy. Time-based expiry policies may not be combined. If the option is not listed it is supported in all variants of `ConcurrentLru`.
 
