@@ -84,3 +84,17 @@ var lru = new ConcurrentLruBuilder<int, Disposable>()
 | WithKeyComparer        | Use the specified equality comparison implementation to compare keys. If omitted the default comparer is `EqualityComparer<K>.Default`. |
 | WithConcurrencyLevel   | Sets the estimated number of threads that will update the cache concurrently. If omitted, the default concurrency level is `Environment.ProcessorCount`. |
 
+
+## Expiry policy option compatibility
+
+The table below summarizes which cache options are compatible with each eviction policy. Time-based expiry policies may not be combined. If the option is not listed it is supported in all variants of `ConcurrentLru`.
+
+| | Bounded Size (Default) | ExpireAfterWrite | ExpireAfterAccess | ExpireAfter |
+|--|--|--|--|--|
+| Default | Supported | Supported | Supported | Supported |
+| WithAtomicGetOrAdd | Supported | Supported | Supported | Not Supported |
+| AsAsyncCache | Supported | Supported | Supported | Supported |
+| AsScopedCache | Supported | Supported | Supported | Not Supported |
+
+
+
