@@ -7,6 +7,7 @@
 - [IDisposble and Scoped values](https://github.com/bitfaster/BitFaster.Caching/wiki/IDisposable-and-Scoped-values)
 - [Metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics)
 - [Dependency Injection](https://github.com/bitfaster/BitFaster.Caching/wiki/Dependency-Injection)
+- [Performance considerations](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance-considerations)
 
 ## [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
 
