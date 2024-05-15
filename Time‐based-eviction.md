@@ -23,7 +23,7 @@ public class ExpireAfterWrite : IExpiryCalculator<Guid, string>
 
     public Duration GetExpireAfterCreate(Guid key, string value) => timeToExpire;
     public Duration GetExpireAfterRead(Guid key, string value, Duration current) => current;
-    public Duration GetExpireAfterUpdate(Guid key, string  value, Duration current) => timeToExpire;
+    public Duration GetExpireAfterUpdate(Guid key, string value, Duration current) => timeToExpire;
 }
 ```
 
@@ -32,12 +32,12 @@ public class ExpireAfterWrite : IExpiryCalculator<Guid, string>
 Evict after 5 minutes since an entry's most recent read or write.
 
 ```cs
-public class ExpireAfterWrite : IExpiryCalculator<Guid, string>
+public class ExpireAfterAccess : IExpiryCalculator<Guid, string>
 {
     private readonly Duration timeToExpire = Duration.FromMinutes(5);
 
     public Duration GetExpireAfterCreate(Guid key, string value) => timeToExpire;
     public Duration GetExpireAfterRead(Guid key, string value, Duration current) => timeToExpire;
-    public Duration GetExpireAfterUpdate(Guid key, string  value, Duration current) => timeToExpire;
+    public Duration GetExpireAfterUpdate(Guid key, string value, Duration current) => timeToExpire;
 }
 ```
