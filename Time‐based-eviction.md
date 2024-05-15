@@ -6,6 +6,10 @@ Both [`ConcurrentLru`](https://github.com/bitfaster/BitFaster.Caching/wiki/Concu
 
 - **Expire after**: evict after a duration calculated for each item using an implementation of `IExpiryCalculator`. Expiry time is fully configurable, and may be set independently at creation, after a read and after a write.
 
+## `Duration` and precision
+
+The `Duration` struct internally selects the fastest available clock at runtime and `Duration.SinceEpoch()` is optimized for low cache lookup latency at the expense of precision. In the worst case, precision is likely to be in the range of 10-15 milliseconds. The default time-based expiry policies all use `Duration` to measure time.
+
 ## How to implement `IExpiryCalculator`
 
 Each of the `GetExpireAfter*` methods should return the `Duration` within which a cache entry must be read/updated before being evicted from the cache. The `Duration` is relative to the current time, so if an item should be evicted 5 minutes from now, the method should return `Duration.FromMinutes(5)`.
