@@ -8,7 +8,7 @@ Both [`ConcurrentLru`](https://github.com/bitfaster/BitFaster.Caching/wiki/Concu
 
 ## `Duration` and precision
 
-The `Duration` struct internally selects the fastest available clock on the host operating system (Windows/MacOS/Linux). `Duration.SinceEpoch()` is optimized for low cache lookup latency at the expense of precision. In the worst case, precision is likely to be in the range of 10-15 milliseconds. The default time-based expiry policies all use `Duration` to measure time.
+The `Duration` struct internally selects the fastest available time API on the host operating system (Windows/MacOS/Linux). `Duration.SinceEpoch()` is optimized for low cache lookup latency at the expense of precision. In the worst case, precision is likely to be in the range of 10-15 milliseconds. The default time-based expiry policies all use `Duration` to measure time.
 
 ## How to implement `IExpiryCalculator`
 
