@@ -1,6 +1,6 @@
-`ConcurrentLru` optionally supports 3 modes of time-based eviction:
+`ConcurrentLru` optionally supports 3 modes of [time-based eviction](https://github.com/bitfaster/BitFaster.Caching/wiki/Time%E2%80%90based-eviction):
 
-- **Expire after access**: evict after a fixed duration since an entry's most recent read or write. This is equivalent to `MemoryCache`'s sliding expiry, and is useful for data bound to a session that expires due to inactivity.
+- **Expire after access**: evict after a fixed duration since an entry's most recent read or write.
 
 ```cs
 ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
@@ -8,7 +8,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
    .Build();
 ```
 
-- **Expire after write**: evict after a fixed duration since an entry's creation or most recent replacement. This is similar to `MemoryCache`'s absolute expiry (except expiry time is measured since creation/replacement, rather than in absolute time), and is useful for implementing eventual consistency. This is the policy used in `ConcurrentTLru`.
+- **Expire after write**: evict after a fixed duration since an entry's creation or most recent replacement. This is the policy used in `ConcurrentTLru`.
 
 ```cs
 ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
@@ -16,7 +16,7 @@ ICache<string, int> expireAfter = new ConcurrentLruBuilder<string, int>()
    .Build();
 ```
 
-- **Expire after**: evict after a duration calculated for each item using the specified `IExpiryCalculator`. Expiry time is fully configurable, and may be set independently at creation, after a read and after a write.
+- **Expire after**: evict after a duration calculated for each item using the specified `IExpiryCalculator`.
 
 ```cs
 public class Expiry : IExpiryCalculator<string, int>
