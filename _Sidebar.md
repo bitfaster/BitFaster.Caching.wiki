@@ -3,6 +3,7 @@
 ## [Caches](https://github.com/bitfaster/BitFaster.Caching/wiki/Caches)
 
 - [Cache Builders](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders)
+- [Time-based eviction](https://github.com/bitfaster/BitFaster.Caching/wiki/Time%E2%80%90based-eviction)
 - [Atomic GetOrAdd](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd)
 - [IDisposble and Scoped values](https://github.com/bitfaster/BitFaster.Caching/wiki/IDisposable-and-Scoped-values)
 - [Metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics)
