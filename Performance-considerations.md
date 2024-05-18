@@ -18,6 +18,12 @@ Both [LRU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) an
 
 [comment]: <> (LFU can adapt)
 
+# Throughput
+
+[comment]: <> (Best policy option depends on CPU count and workload)
+[comment]: <> (LRU metrics)
+[comment]: <> (avoid the introduction of bottlenecks within extension points, e.g. value factory contains a global lock, event handlers, expiry calculator)
+
 # Latency
 
 Below are a few simple details that can affect cache lookup latency.
