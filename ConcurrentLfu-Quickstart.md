@@ -71,3 +71,17 @@ var lfu = new ConcurrentLfuBuilder<int, Disposable>()
 | WithCapacity           |Sets the maximum number of values to keep in the cache. If more items than this are added, the cache eviction policy will determine which values to remove. If omitted, the default capacity is 128. |
 | WithKeyComparer        | Use the specified equality comparison implementation to compare keys. If omitted the default comparer is `EqualityComparer<K>.Default`. |
 | WithConcurrencyLevel   | Sets the estimated number of threads that will update the cache concurrently. If omitted, the default concurrency level is `Environment.ProcessorCount`. |
+| [WithExpireAfterAccess](https://github.com/bitfaster/BitFaster.Caching/wiki/Time%E2%80%90based-eviction)   | Evict after a fixed duration since an entry's most recent read or write. |
+| [WithExpireAfterWrite](https://github.com/bitfaster/BitFaster.Caching/wiki/Time%E2%80%90based-eviction)   | Evict after a fixed duration since an entry's creation or most recent replacement. |
+| [WithExpireAfter](https://github.com/bitfaster/BitFaster.Caching/wiki/Time%E2%80%90based-eviction)   | Evict after a duration calculated for each item using the specified `IExpiryCalculator`. Expiry time is fully configurable, and may be set independently at creation, after a read and after a write. |
+
+## Eviction policy compatibility
+
+The table below summarizes which cache options are compatible with each eviction policy. Time-based expiry policies may not be combined. If the option is not listed it is supported in all variants of `ConcurrentLfu`.
+
+| | Bounded Size (Default) | ExpireAfterWrite | ExpireAfterAccess | ExpireAfter |
+|--|--|--|--|--|
+| Default | Supported | Supported | Supported | Supported |
+| WithAtomicGetOrAdd | Supported | Supported | Supported | Not Supported |
+| AsAsyncCache | Supported | Supported | Supported | Supported |
+| AsScopedCache | Supported | Supported | Supported | Not Supported |
