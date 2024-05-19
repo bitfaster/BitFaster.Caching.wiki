@@ -41,7 +41,7 @@ Below are a few simple details that can affect cache lookup latency.
 
 The type of the cache key, and its associated `Equals` and `GetHashCode` methods can influence lookup cache speed, and the distribution of the `GetHashCode` method will influence the number of collisions in the underlying hash table. You can specify an implementation of `IEqualityComparer<K>` at cache construction.
 
-For example, if the cache key is a `string`, prefer ordinal to culture sensitive string comparison. The [HashCode.Combine](https://learn.microsoft.com/en-us/dotnet/api/system.hashcode.combine) method used when [autogenerating](https://learn.microsoft.com/en-us/visualstudio/ide/reference/generate-equals-gethashcode-methods) equality methods can be slower than [handwriting](https://stackoverflow.com/questions/263400/what-is-the-best-algorithm-for-overriding-gethashcode) the equivalent logic.
+For example, if the cache key is a `string`, prefer ordinal to culture sensitive string comparison. The [HashCode.Combine](https://learn.microsoft.com/en-us/dotnet/api/system.hashcode.combine) method used when [autogenerating](https://learn.microsoft.com/en-us/visualstudio/ide/reference/generate-equals-gethashcode-methods) equality methods produces a high quality hash, but can be much slower than [handwriting](https://stackoverflow.com/questions/263400/what-is-the-best-algorithm-for-overriding-gethashcode) a simpler equivalent.
 
 ## Feature usage
 
