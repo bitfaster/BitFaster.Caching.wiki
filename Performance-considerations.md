@@ -25,7 +25,7 @@ The [LRU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) and
 - Number of concurrent threads
 - CPU architecture
 
-Throughput measurements are provided [here](https://github.com/bitfaster/BitFaster.Caching/wiki/Throughput).
+Throughput measurements are provided [here](https://github.com/bitfaster/BitFaster.Caching/wiki/Throughput). Read throughput is in most cases the most important metric, because cache misses and updates will typically be bounded by fetching or computing the data that is being cached.
 
 Pay attention to **extension points** and avoid the introduction of **bottlenecks** that might limit throughput. For example, a global lock inside the cache value factory, expiry calculator or event handler logic. LRU [metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics) slightly reduce concurrent throughput.
 
