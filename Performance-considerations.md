@@ -1,24 +1,33 @@
-Always measure performance in the context of your application. Measuring gives you a leg up over people who are too smart to measure.
+Always measure performance in the context of your application. Measuring gives you a leg up over people who are too smart to measure. This page is intended to help you select the right tool for the job, and fine tune to get the best possible results.
 
-Cache performance is determined by three key factors:
+Cache performance can be measured using 3 key metrics:
 
 - Hit Rate
 - Throughput
 - Latency
 
-As [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet) gains popularity, a lot of emphasis is placed on microbenchmark latency. Microbenchmarks can be a good predictor of performance if a cache is invoked in at _very_ high frequency. However, in most cases hit rate is the critical metric to optimize. In a multithreaded application throughput is the next most important concern.
-
-An analysis of hit rate, throughput and latency is provided [here](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance).
+As [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet) gains popularity, a lot of emphasis is placed on microbenchmark latency. Microbenchmarks can be a good predictor of overall application performance for a narrow set of use cases (like if a cache is invoked in at _very_ high frequency and the hit rate is high, or the value factory executes very quickly). However, in most cases hit rate is the critical metric to optimize. In a multithreaded application throughput is the next most important concern.
 
 # Hit Rate
 
 Caches trade an increase in memory for a decrease in computation or latency. The larger the cache, the more items can be stored. When the cache is full, the cache replacement policy must decide which entry to discard when admitting a new entry. The two factors that determine hit rate are cache size and replacement policy.
 
-Both [LRU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) and [LFU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) policies both provide excellent [hit rate](https://github.com/bitfaster/BitFaster.Caching/wiki/Hit-Rate) across different workloads. Choose a policy based on the characteristics of your workload and then tune cache size to get the best tradeoff between memory consumption and hit rate. 
+Both [LRU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) and [LFU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) policies both provide excellent [hit rate](https://github.com/bitfaster/BitFaster.Caching/wiki/Hit-Rate) across different workloads. Choose a **policy** based on the characteristics of your workload and then tune **cache size** to get the best tradeoff between memory consumption and hit rate. 
 
 [comment]: <> (LFU can adapt)
+[comment]: <> (LRU can tune queue sizes)
 
 # Throughput
+
+The [LRU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru) and [LFU](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLfu) policies each make different algorithmic tradeoffs, throughput depends on:
+
+- Workload, which can be read (hit), write (miss) or update heavy
+- Number of concurrent threads
+- CPU architecture
+
+Throughput measurements are provided [here](https://github.com/bitfaster/BitFaster.Caching/wiki/Throughput).
+
+Pay attention to **extension points** and avoid the introduction of **bottlenecks** that might limit throughput. For example, a global lock inside the cache value factory, expiry calculator or event handler logic. LRU [metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics) slightly reduce concurrent throughput.
 
 [comment]: <> (Best policy option depends on CPU count and workload)
 [comment]: <> (LRU metrics)
@@ -36,9 +45,9 @@ For example, if the cache key is a `string`, prefer ordinal to culture sensitive
 
 ## Feature usage
 
-All cache features cost performance. This library has been designed such that disabling features eliminates cost. Therefore, try to use only the required cache features via the [cache builder](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders) methods. Time-based expiry, [atomic](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd) and [scoped](https://github.com/bitfaster/BitFaster.Caching/wiki/IDisposable-and-Scoped-values) values incur a slight penalty for lookup latency. LRU [metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics) slightly reduce concurrent throughput.
+All cache features cost performance. This library has been designed such that disabling features eliminates cost. Therefore, try to use only the required cache features via the [cache builder](https://github.com/bitfaster/BitFaster.Caching/wiki/Cache-Builders) methods. Time-based expiry, [atomic](https://github.com/bitfaster/BitFaster.Caching/wiki/Atomic-GetOrAdd) and [scoped](https://github.com/bitfaster/BitFaster.Caching/wiki/IDisposable-and-Scoped-values) values incur a slight penalty for lookup latency. Events incur an event args heap allocation when an event handler is registered.
 
-Events incur an event args heap allocation when an event handler is registered.
+Lookup latency is measured for different features [here](https://github.com/bitfaster/BitFaster.Caching/wiki/Latency). 
 
 ## IExpiryCalculator
 
