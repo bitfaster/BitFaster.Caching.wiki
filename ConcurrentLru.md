@@ -27,7 +27,7 @@ TotalCapacity = HotCapacity + WarmCapacity + ColdCapacity
 
 `ConcurrentLru` is a pseudo LRU, unlike `ClassicLru` eviction doesn't follow a strict LRU sequence. The order items are evicted is expected to be similar to an LRU, but not identical.
 
-At a high level, we should expect the hot queue to contain the most recent items, and the cold queue to contain the least recent items. Before the cache is warmed up (i.e. before it becomes full), the warm queue is populated with items in the order they are accessed to make full use of all available cache slots. Thus, given the same item access pattern, different items evicted will be evicted during warmup than post warmup.
+At a high level, we should expect the hot queue to contain the most recent items, and the cold queue to contain the least recent items. Before the cache is warmed up (i.e. before it becomes full), the warm queue is populated with items in the order they are accessed to make full use of all available cache slots. Thus, given the same item access pattern, different items will be evicted during warmup than post warmup.
 
 For small cache sizes, or test workloads where the cache is not fully warmed up, eviction order will diverge significantly from LRU order. This is expected: the purpose of the eviction policy is to keep items in the cache that maximize hit rate with minimal runtime overhead. Strict LRU order is sacrificed in order to achieve much better hit rate and concurrent throughput.
 
