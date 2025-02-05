@@ -1,6 +1,58 @@
-Object pooling is a popular way to reduce memory allocations, using `IDisposable` wrappers to return objects to the pool. All cache classes in BitFaster.Caching own the lifetime of cached values, and will automatically dispose values when they are evicted. To safely store `IDisposable` pooled objects within the cache, use `IScopedCache`.
+All cache classes in BitFaster.Caching own the lifetime of cached values and will automatically dispose values when they are evicted. 
 
-To avoid races using objects after they have been disposed by the cache, use `IScopedCache` which wraps values in `Scoped<T>`. The call to `ScopedGetOrAdd` creates a `Lifetime` that guarantees the scoped object will not be disposed until the lifetime is disposed. Scoped cache is thread safe, and guarantees correct disposal for concurrent lifetimes. 
+This makes it convenient to dispose objects on removal, but without additional defensive code the caller is exposed to races that can result in unexpected failures. Consider this code which will throw `InvalidOperationException`:
+
+```cs
+public async Task Race()
+{
+    using var source = new CancellationTokenSource();
+    var cache = new ConcurrentLru<int, MyDisposable>(10);
+
+    // 1. background: add and remove the same value
+    var t = Task.Run(() => 
+    {
+        while (!source.Token.IsCancellationRequested)
+        {
+            cache.AddOrUpdate(0, new MyDisposable());
+            cache.TryRemove(0);
+        }
+    });
+
+    try
+    {
+        // 2. foreground: read the value and use it assuming it is not disposed
+        while (true)
+        {
+            if (cache.TryGet(0, out var d))
+            {
+                d.Use();
+            }
+        }
+    }
+    finally
+    {
+        source.Cancel();
+        await t;
+    }
+}
+
+public class MyDisposable : IDisposable
+{
+    public bool isDisposed = false;
+    public void Use() { if (isDisposed) throw new InvalidOperationException(); }
+    public void Dispose() {  isDisposed = true; }
+}
+```
+
+This code fails because of a race:
+
+1. Foreground thread: cache returns the value, storing a reference in `d`.
+2. Background thread: value is removed from the cache and disposed.
+3. Foreground thread: attempt to use `d`, which is now disposed.
+
+# Scoped
+
+To avoid races using objects after they have been disposed by the cache, use `IScopedCache` which wraps values in `Scoped<T>`. The call to `ScopedGetOrAdd` creates a `Lifetime` that guarantees the scoped object will not be disposed until the lifetime is disposed. Scoped cache is thread safe, and guarantees correct disposal for concurrent lifetimes.
 
 ```csharp
 var lru = new ConcurrentLruBuilder<int, SomeDisposable>()
@@ -66,3 +118,7 @@ sequenceDiagram
     deactivate Object
     deactivate Scope
 ```
+
+# Scoped caches and object pooling
+
+Pooling is a popular technique for reducing memory allocations that can be implemented using `IDisposable` wrappers to return objects to the pool when the wrapper is disposed. Scoped caches are suitable for such pooling implementations, where a lifetime can guarantee that the cached object will not be disposed while it is in use.
