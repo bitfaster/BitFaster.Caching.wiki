@@ -96,5 +96,5 @@ The table below summarizes which cache options are compatible with each eviction
 | AsAsyncCache | Supported | Supported | Supported | Supported |
 | AsScopedCache | Supported | Supported | Supported | Not Supported |
 
-
+ExpireAfter is not supported for the atomic/scoped cache variants: in the current design, the expiry calculator would be passed a wrapper object which may not yet contain a value, resulting in incorrect or confusing expiration behavior. 
 
