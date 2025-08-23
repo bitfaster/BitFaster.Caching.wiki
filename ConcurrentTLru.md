@@ -1,6 +1,5 @@
 `ConcurrentTLru` implements _expire after write_. Items are evicted a fixed duration after creation or most recent update. As such, `ConcurrentTLru` is a time aware least recently used ([TLRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#Time_aware_least_recently_used_(TLRU))) cache.
 
-
 # Quickstart
 The `ConcurrentTLru` API is identical to [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru-Quickstart), but with a couple of small differences to facilitate time-based expiry.
 
@@ -26,30 +25,15 @@ Note that expired items are not eagerly evicted when the cache is below capacity
 
 On every lookup, item age is calculated and compared to the time to live (TTL). If the item has expired it is discarded, and in the case of GetOrAdd the value factory is invoked to create a new item. This results in an API call to determine the current time.
 
-To get the lowest lookup latency without sacrificing correctness, each build target uses a different underlying time API:
+To get the lowest lookup latency without sacrificing correctness, the Duration struct internally selects the fastest available time API on the host operating system (Windows/MacOS/Linux). See [Time-based eviction](https://github.com/bitfaster/BitFaster.Caching/wiki/Time%E2%80%90based-eviction) for more details.
 
-- On the .NET Core 3.0 and .NET 6.0 build targets, Environment.TickCount64 is the default clock. This has significantly lower latency but is less precise than Stopwatch.GetTimestamp.
-- On the .NET Standard build target, Stopwatch.GetTimestamp is used by default since the 32-bit Environment.TickCount will become unreliable after 49.8 days.
-
-These defaults were chosen based on the characteristics of the four different time APIs in .NET:
-
-- [DateTime.UtcNow](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.utcnow)/[DateTimeOffset.UtcNow](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset.utcnow), which is based on [GetSystemTimeAsFileTime](http://msdn.microsoft.com/en-us/library/ms724397.aspx)() WinAPI function and has a precision of 15ms and call latency of about 25ns. The system can periodically refresh the time by synchronizing with a time source, so this is subject to being reset.
-- [Environment.TickCount](https://learn.microsoft.com/en-us/dotnet/api/system.environment.tickcount), which is based on [GetTickCount()](http://msdn.microsoft.com/en-us/library/ms724408.aspx) WinAPI function and has a precision of 15.6ms and about 1.5 ns overhead per call, but is represented by 32-bit unsigned integer (so will wrap after 49 days).
-- [Environment.TickCount64](https://learn.microsoft.com/en-us/dotnet/api/system.environment.tickcount64), the 64-bit version of Environment.TickCount added in .NET Core 3.0. This has the low latency of the 32-bit API, but will take 292,277,266 years to wrap around, so for practical purposes it will never wrap.
-- [Stopwatch.GetTimestamp](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.stopwatch.gettimestamp), which is based on [QueryPerformanceCounter()](http://msdn.microsoft.com/en-us/library/ms644904.aspx) WinAPI function, has a precision of <1us and a call latency of about 15ns. [QPC](https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps?redirectedfrom=MSDN) is independent of, and isn't synchronized to, any external time reference. 
-
-[This benchmark](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching.Benchmarks/TimeBenchmarks.cs) result gives an overview of relative call latency:
-
-![BitFaster Caching Benchmarks TimeBenchmarks](https://github.com/bitfaster/BitFaster.Caching/assets/12851828/522f0560-1158-4d6d-a04e-2a4dfcd491cd)
-
-
-On .NET Standard, it is possible to switch to Environment.TickCount by creating a TLRU with [TickCountLruItem](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TickCountLruItem.cs) and [TlruTicksPolicy](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TlruTicksPolicy.cs) like this:
+The time policy can be overridden by implementing your own `IItemPolicy`, e.g. `MyTicksPolicy` shown below with `LongTickCountLruItem` would replicate the existing [TLruLongTicksPolicy](https://github.com/bitfaster/BitFaster.Caching/blob/main/BitFaster.Caching/Lru/TLruLongTicksPolicy.cs). This enables use of [TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider). TimeProvider is not integrated by default because it is significantly slower.
 
 ```c#
-public sealed class CustomTLru<K, V> : ConcurrentLruCore<K, V, TickCountLruItem<K, V>, TLruTicksPolicy<K, V>, TelemetryPolicy<K, V>>
+public sealed class CustomTLru<K, V> : ConcurrentLruCore<K, V, LongTickCountLruItem<K, V>, MyLongTicksPolicy<K, V>, TelemetryPolicy<K, V>>
 {
-    public CustomTLru(int capacity, TimeSpan timeToLive)
-        : base(concurrencyLevel, capacity, EqualityComparer<K>.Default, new TLruTicksPolicy<K, V>(timeToLive), default)
+    public CustomTLru(int capacity, TimeSpan timeToLive, TimeProvider timeprovider)
+        : base(concurrencyLevel, capacity, EqualityComparer<K>.Default, new MyLongTicksPolicy<K, V>(timeToLive, timeprovider), default)
     { 
     }
 ...
