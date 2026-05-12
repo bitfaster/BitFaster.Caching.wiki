@@ -9,6 +9,7 @@
 - [Metrics](https://github.com/bitfaster/BitFaster.Caching/wiki/Metrics)
 - [Dependency Injection](https://github.com/bitfaster/BitFaster.Caching/wiki/Dependency-Injection)
 - [Performance considerations](https://github.com/bitfaster/BitFaster.Caching/wiki/Performance-considerations)
+- [Alternate Lookups](https://github.com/bitfaster/BitFaster.Caching/wiki/Alternate-Lookups)
 
 ## [ConcurrentLru](https://github.com/bitfaster/BitFaster.Caching/wiki/ConcurrentLru)
 
