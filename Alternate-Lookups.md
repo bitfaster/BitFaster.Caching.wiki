@@ -12,4 +12,14 @@ ReadOnlySpan<char> altKey = "42".AsSpan();
 bool found = alternate.TryGet(altKey, out var value);
 ```
 
-If the comparer is not compatible, `GetAlternateLookup<TAlternateKey>` and `GetAsyncAlternateLookup<TAlternateKey>` throw `InvalidOperationException`. Use the `TryGet...` forms when compatibility is not guaranteed.
+If the comparer is not compatible, `GetAlternateLookup<TAlternateKey>` throws `InvalidOperationException`. Use the `TryGet...` forms when compatibility is not guaranteed.
+
+The cache still stores `string` keys. That means a miss that inserts a new item must eventually create a `string` key. Use `GetOrAdd` so the cache creates the actual key only on cache miss where it is passed to the value factory:
+
+```cs
+ReadOnlySpan<char> altKey = "42".AsSpan();
+
+int value = alternate.GetOrAdd(altKey, actualKey => int.Parse(actualKey));
+```
+
+
